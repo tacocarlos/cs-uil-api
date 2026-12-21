@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from luna_cs_uil.models.difficulty import Difficulty
+from luna_cs_uil.models.tag import Tag
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +33,9 @@ class ShortProblem(BaseModel):
     competition_id: StrictInt
     name: StrictStr
     number: StrictInt
-    __properties: ClassVar[List[str]] = ["id", "competition_id", "name", "number"]
+    difficulty: Optional[Difficulty] = None
+    tags: List[Tag] = Field(description="Topics and techniques the problem involves, alphabetically by name")
+    __properties: ClassVar[List[str]] = ["id", "competition_id", "name", "number", "difficulty", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +76,17 @@ class ShortProblem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
+        _items = []
+        if self.tags:
+            for _item_tags in self.tags:
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
+            _dict['tags'] = _items
+        # set to None if difficulty (nullable) is None
+        # and model_fields_set contains the field
+        if self.difficulty is None and "difficulty" in self.model_fields_set:
+            _dict['difficulty'] = None
+
         return _dict
 
     @classmethod
@@ -87,7 +102,9 @@ class ShortProblem(BaseModel):
             "id": obj.get("id"),
             "competition_id": obj.get("competition_id"),
             "name": obj.get("name"),
-            "number": obj.get("number")
+            "number": obj.get("number"),
+            "difficulty": obj.get("difficulty"),
+            "tags": [Tag.from_dict(_item) for _item in obj["tags"]] if obj.get("tags") is not None else None
         })
         return _obj
 

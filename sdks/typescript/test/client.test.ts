@@ -40,6 +40,18 @@ describe.skipIf(!baseUrl)("live API", () => {
     expect(await client.getProblemStatement(first!.id)).toContain(first!.name);
   });
 
+  test("tags and the tag filter", async () => {
+    const tags = await client.tags.getAllTags();
+    expect(tags.length).toBeGreaterThan(0);
+    // Right after a deploy no problem may be tagged yet.
+    const used = tags.find((t) => t.problemCount > 0);
+    if (used) {
+      const problems = await client.problems.getAllProblems({ tag: used.slug });
+      expect(problems.length).toBe(used.problemCount);
+      for (const p of problems) expect(p.tags.map((t) => t.slug)).toContain(used.slug);
+    }
+  });
+
   test("missing problem is a 404", async () => {
     const error = await client.problems.getProblemById({ id: 999_999_999 }).catch((e) => e);
     expect(error).toBeInstanceOf(ResponseError);

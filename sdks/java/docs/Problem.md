@@ -19,6 +19,8 @@
 |**testDataUrl** | **String** |  |  |
 |**testOutputUrl** | **String** |  |  |
 |**solution** | **String** |  |  |
+|**difficulty** | **Difficulty** |  |  [optional] |
+|**tags** | [**List&lt;Tag&gt;**](Tag.md) | Topics and techniques the problem involves, alphabetically by name |  |
 
 
 

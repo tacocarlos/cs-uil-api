@@ -1,0 +1,1550 @@
+{
+  "26": {
+    "difficulty": "trivial",
+    "tags": [
+      "formatting"
+    ]
+  },
+  "27": {
+    "difficulty": "easy",
+    "tags": [
+      "binary-search",
+      "simulation"
+    ]
+  },
+  "28": {
+    "difficulty": "medium",
+    "tags": [
+      "brute-force",
+      "string"
+    ]
+  },
+  "29": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "parsing"
+    ]
+  },
+  "30": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "formatting"
+    ]
+  },
+  "31": {
+    "difficulty": "easy",
+    "tags": [
+      "matrix",
+      "formatting"
+    ]
+  },
+  "32": {
+    "difficulty": "hard",
+    "tags": [
+      "bit-manipulation",
+      "greedy"
+    ]
+  },
+  "33": {
+    "difficulty": "medium",
+    "tags": [
+      "pattern-printing",
+      "string"
+    ]
+  },
+  "34": {
+    "difficulty": "easy",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "35": {
+    "difficulty": "hard",
+    "tags": [
+      "recursion",
+      "parsing",
+      "combinatorics"
+    ]
+  },
+  "36": {
+    "difficulty": "medium",
+    "tags": [
+      "math",
+      "parsing"
+    ]
+  },
+  "37": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "depth-first-search",
+      "sorting"
+    ]
+  },
+  "38": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "39": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "formatting"
+    ]
+  },
+  "40": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory",
+      "string"
+    ]
+  },
+  "41": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "simulation"
+    ]
+  },
+  "42": {
+    "difficulty": "easy",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "43": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "string"
+    ]
+  },
+  "44": {
+    "difficulty": "medium",
+    "tags": [
+      "math",
+      "formatting"
+    ]
+  },
+  "45": {
+    "difficulty": "medium",
+    "tags": [
+      "number-theory",
+      "parsing"
+    ]
+  },
+  "46": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "breadth-first-search"
+    ]
+  },
+  "47": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "simulation"
+    ]
+  },
+  "48": {
+    "difficulty": "medium",
+    "tags": [
+      "bit-manipulation",
+      "base-conversion",
+      "parsing"
+    ]
+  },
+  "49": {
+    "difficulty": "easy",
+    "tags": [
+      "geometry"
+    ]
+  },
+  "62": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "63": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "formatting"
+    ]
+  },
+  "64": {
+    "difficulty": "easy",
+    "tags": [
+      "matrix",
+      "geometry"
+    ]
+  },
+  "66": {
+    "difficulty": "medium",
+    "tags": [
+      "bit-manipulation",
+      "brute-force",
+      "graph"
+    ]
+  },
+  "67": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "formatting"
+    ]
+  },
+  "68": {
+    "difficulty": "hard",
+    "tags": [
+      "sorting",
+      "formatting"
+    ]
+  },
+  "69": {
+    "difficulty": "medium",
+    "tags": [
+      "simulation",
+      "parsing"
+    ]
+  },
+  "70": {
+    "difficulty": "medium",
+    "tags": [
+      "math",
+      "brute-force"
+    ]
+  },
+  "71": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "sorting",
+      "hash-table"
+    ]
+  },
+  "72": {
+    "difficulty": "easy",
+    "tags": [
+      "queue",
+      "simulation"
+    ]
+  },
+  "73": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "stack",
+      "dynamic-programming"
+    ]
+  },
+  "74": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "string"
+    ]
+  },
+  "75": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "76": {
+    "difficulty": "easy",
+    "tags": [
+      "math"
+    ]
+  },
+  "77": {
+    "difficulty": "easy",
+    "tags": [
+      "simulation",
+      "greedy"
+    ]
+  },
+  "78": {
+    "difficulty": "easy",
+    "tags": [
+      "simulation"
+    ]
+  },
+  "79": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "formatting"
+    ]
+  },
+  "80": {
+    "difficulty": "easy",
+    "tags": [
+      "formatting",
+      "parsing"
+    ]
+  },
+  "81": {
+    "difficulty": "medium",
+    "tags": [
+      "stack",
+      "string"
+    ]
+  },
+  "82": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "heap-priority-queue"
+    ]
+  },
+  "83": {
+    "difficulty": "hard",
+    "tags": [
+      "greedy",
+      "sorting",
+      "hash-table",
+      "math"
+    ]
+  },
+  "84": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "depth-first-search"
+    ]
+  },
+  "85": {
+    "difficulty": "medium",
+    "tags": [
+      "linked-list"
+    ]
+  },
+  "86": {
+    "difficulty": "hard",
+    "tags": [
+      "tree",
+      "trie",
+      "depth-first-search"
+    ]
+  },
+  "87": {
+    "difficulty": "trivial",
+    "tags": [
+      "string"
+    ]
+  },
+  "88": {
+    "difficulty": "easy",
+    "tags": [
+      "string"
+    ]
+  },
+  "89": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "math"
+    ]
+  },
+  "90": {
+    "difficulty": "easy",
+    "tags": [
+      "formatting",
+      "parsing"
+    ]
+  },
+  "91": {
+    "difficulty": "medium",
+    "tags": [
+      "parsing",
+      "hash-table",
+      "formatting"
+    ]
+  },
+  "92": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "simulation"
+    ]
+  },
+  "93": {
+    "difficulty": "medium",
+    "tags": [
+      "hash-table",
+      "string"
+    ]
+  },
+  "94": {
+    "difficulty": "hard",
+    "tags": [
+      "simulation",
+      "ordered-set",
+      "queue",
+      "hash-table"
+    ]
+  },
+  "95": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "depth-first-search"
+    ]
+  },
+  "96": {
+    "difficulty": "medium",
+    "tags": [
+      "greedy",
+      "array"
+    ]
+  },
+  "97": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "98": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "tree",
+      "union-find",
+      "greedy"
+    ]
+  },
+  "99": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "100": {
+    "difficulty": "easy",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "101": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "array"
+    ]
+  },
+  "102": {
+    "difficulty": "easy",
+    "tags": [
+      "geometry",
+      "math",
+      "formatting"
+    ]
+  },
+  "103": {
+    "difficulty": "medium",
+    "tags": [
+      "formatting",
+      "simulation"
+    ]
+  },
+  "104": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "hash-table",
+      "parsing"
+    ]
+  },
+  "105": {
+    "difficulty": "medium",
+    "tags": [
+      "hash-table",
+      "sorting",
+      "simulation",
+      "parsing"
+    ]
+  },
+  "106": {
+    "difficulty": "hard",
+    "tags": [
+      "simulation",
+      "matrix",
+      "sorting"
+    ]
+  },
+  "107": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "108": {
+    "difficulty": "hard",
+    "tags": [
+      "tree",
+      "breadth-first-search"
+    ]
+  },
+  "109": {
+    "difficulty": "medium",
+    "tags": [
+      "math",
+      "formatting",
+      "date-time"
+    ]
+  },
+  "110": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "union-find",
+      "hash-table"
+    ]
+  },
+  "111": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "112": {
+    "difficulty": "easy",
+    "tags": [
+      "formatting"
+    ]
+  },
+  "113": {
+    "difficulty": "easy",
+    "tags": [
+      "matrix",
+      "formatting"
+    ]
+  },
+  "114": {
+    "difficulty": "easy",
+    "tags": [
+      "array",
+      "string",
+      "parsing"
+    ]
+  },
+  "115": {
+    "difficulty": "medium",
+    "tags": [
+      "simulation",
+      "matrix"
+    ]
+  },
+  "116": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "formatting"
+    ]
+  },
+  "117": {
+    "difficulty": "medium",
+    "tags": [
+      "hash-table",
+      "math"
+    ]
+  },
+  "118": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "119": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "topological-sort"
+    ]
+  },
+  "120": {
+    "difficulty": "medium",
+    "tags": [
+      "prefix-sum",
+      "bit-manipulation"
+    ]
+  },
+  "121": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "breadth-first-search",
+      "hash-table"
+    ]
+  },
+  "122": {
+    "difficulty": "hard",
+    "tags": [
+      "number-theory",
+      "math"
+    ]
+  },
+  "123": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "124": {
+    "difficulty": "easy",
+    "tags": [
+      "simulation",
+      "string"
+    ]
+  },
+  "125": {
+    "difficulty": "easy",
+    "tags": [
+      "simulation",
+      "formatting"
+    ]
+  },
+  "126": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "hash-table",
+      "parsing",
+      "date-time"
+    ]
+  },
+  "127": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "shortest-path",
+      "heap-priority-queue"
+    ]
+  },
+  "128": {
+    "difficulty": "hard",
+    "tags": [
+      "backtracking",
+      "simulation",
+      "brute-force"
+    ]
+  },
+  "129": {
+    "difficulty": "hard",
+    "tags": [
+      "simulation",
+      "matrix",
+      "formatting"
+    ]
+  },
+  "130": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "breadth-first-search",
+      "greedy",
+      "dynamic-programming"
+    ]
+  },
+  "131": {
+    "difficulty": "medium",
+    "tags": [
+      "geometry",
+      "math"
+    ]
+  },
+  "132": {
+    "difficulty": "medium",
+    "tags": [
+      "math",
+      "bit-manipulation"
+    ]
+  },
+  "133": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "134": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "breadth-first-search",
+      "depth-first-search"
+    ]
+  },
+  "135": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "136": {
+    "difficulty": "easy",
+    "tags": [
+      "math"
+    ]
+  },
+  "137": {
+    "difficulty": "medium",
+    "tags": [
+      "base-conversion",
+      "math"
+    ]
+  },
+  "138": {
+    "difficulty": "medium",
+    "tags": [
+      "date-time",
+      "hash-table",
+      "parsing"
+    ]
+  },
+  "139": {
+    "difficulty": "easy",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "140": {
+    "difficulty": "medium",
+    "tags": [
+      "parsing",
+      "math"
+    ]
+  },
+  "141": {
+    "difficulty": "medium",
+    "tags": [
+      "array",
+      "formatting",
+      "pattern-printing"
+    ]
+  },
+  "142": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "breadth-first-search",
+      "parsing"
+    ]
+  },
+  "143": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "hash-table"
+    ]
+  },
+  "144": {
+    "difficulty": "medium",
+    "tags": [
+      "base-conversion",
+      "string"
+    ]
+  },
+  "145": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "depth-first-search"
+    ]
+  },
+  "146": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "topological-sort"
+    ]
+  },
+  "147": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "148": {
+    "difficulty": "easy",
+    "tags": [
+      "math"
+    ]
+  },
+  "149": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "hash-table"
+    ]
+  },
+  "150": {
+    "difficulty": "medium",
+    "tags": [
+      "number-theory",
+      "formatting"
+    ]
+  },
+  "151": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "two-pointers"
+    ]
+  },
+  "152": {
+    "difficulty": "medium",
+    "tags": [
+      "recursion"
+    ]
+  },
+  "153": {
+    "difficulty": "hard",
+    "tags": [
+      "string",
+      "formatting",
+      "greedy"
+    ]
+  },
+  "154": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "breadth-first-search"
+    ]
+  },
+  "155": {
+    "difficulty": "medium",
+    "tags": [
+      "dynamic-programming",
+      "array"
+    ]
+  },
+  "156": {
+    "difficulty": "easy",
+    "tags": [
+      "parsing",
+      "math"
+    ]
+  },
+  "157": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "breadth-first-search"
+    ]
+  },
+  "158": {
+    "difficulty": "easy",
+    "tags": [
+      "formatting",
+      "hash-table"
+    ]
+  },
+  "159": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "160": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "recursion",
+      "hash-table",
+      "parsing"
+    ]
+  },
+  "161": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "simulation"
+    ]
+  },
+  "162": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "breadth-first-search",
+      "simulation"
+    ]
+  },
+  "163": {
+    "difficulty": "easy",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "164": {
+    "difficulty": "hard",
+    "tags": [
+      "geometry",
+      "union-find"
+    ]
+  },
+  "165": {
+    "difficulty": "medium",
+    "tags": [
+      "dynamic-programming"
+    ]
+  },
+  "166": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "hash-table",
+      "parsing"
+    ]
+  },
+  "167": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory",
+      "big-numbers"
+    ]
+  },
+  "168": {
+    "difficulty": "easy",
+    "tags": [
+      "hash-table",
+      "parsing"
+    ]
+  },
+  "169": {
+    "difficulty": "medium",
+    "tags": [
+      "simulation"
+    ]
+  },
+  "170": {
+    "difficulty": "hard",
+    "tags": [
+      "geometry",
+      "binary-search"
+    ]
+  },
+  "171": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing",
+      "string"
+    ]
+  },
+  "172": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "formatting"
+    ]
+  },
+  "173": {
+    "difficulty": "easy",
+    "tags": [
+      "simulation",
+      "math"
+    ]
+  },
+  "174": {
+    "difficulty": "medium",
+    "tags": [
+      "date-time",
+      "parsing",
+      "array"
+    ]
+  },
+  "175": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming"
+    ]
+  },
+  "176": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "geometry"
+    ]
+  },
+  "177": {
+    "difficulty": "hard",
+    "tags": [
+      "brute-force",
+      "ordered-set",
+      "sorting",
+      "formatting"
+    ]
+  },
+  "178": {
+    "difficulty": "easy",
+    "tags": [
+      "array",
+      "sliding-window"
+    ]
+  },
+  "179": {
+    "difficulty": "medium",
+    "tags": [
+      "tree",
+      "depth-first-search",
+      "parsing"
+    ]
+  },
+  "180": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "union-find",
+      "greedy",
+      "geometry"
+    ]
+  },
+  "181": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "depth-first-search",
+      "stack",
+      "sorting"
+    ]
+  },
+  "182": {
+    "difficulty": "hard",
+    "tags": [
+      "geometry",
+      "sorting",
+      "two-pointers"
+    ]
+  },
+  "183": {
+    "difficulty": "trivial",
+    "tags": [
+      "number-theory",
+      "simulation"
+    ]
+  },
+  "184": {
+    "difficulty": "easy",
+    "tags": [
+      "big-numbers",
+      "combinatorics"
+    ]
+  },
+  "185": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory"
+    ]
+  },
+  "186": {
+    "difficulty": "medium",
+    "tags": [
+      "hash-table",
+      "sorting",
+      "math"
+    ]
+  },
+  "187": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "hash-table"
+    ]
+  },
+  "188": {
+    "difficulty": "easy",
+    "tags": [
+      "array",
+      "prefix-sum"
+    ]
+  },
+  "189": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory"
+    ]
+  },
+  "190": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "breadth-first-search",
+      "simulation"
+    ]
+  },
+  "191": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "recursion"
+    ]
+  },
+  "192": {
+    "difficulty": "medium",
+    "tags": [
+      "array",
+      "two-pointers"
+    ]
+  },
+  "193": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "depth-first-search",
+      "parsing"
+    ]
+  },
+  "194": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "depth-first-search"
+    ]
+  },
+  "195": {
+    "difficulty": "trivial",
+    "tags": [
+      "formatting"
+    ]
+  },
+  "196": {
+    "difficulty": "medium",
+    "tags": [
+      "date-time",
+      "prefix-sum",
+      "parsing"
+    ]
+  },
+  "197": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "formatting"
+    ]
+  },
+  "198": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "array"
+    ]
+  },
+  "199": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "brute-force"
+    ]
+  },
+  "200": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "shortest-path",
+      "simulation"
+    ]
+  },
+  "201": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "simulation"
+    ]
+  },
+  "202": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "hash-table",
+      "formatting"
+    ]
+  },
+  "203": {
+    "difficulty": "medium",
+    "tags": [
+      "number-theory",
+      "math"
+    ]
+  },
+  "204": {
+    "difficulty": "medium",
+    "tags": [
+      "bit-manipulation"
+    ]
+  },
+  "205": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "date-time",
+      "formatting"
+    ]
+  },
+  "206": {
+    "difficulty": "easy",
+    "tags": [
+      "hash-table",
+      "parsing",
+      "string"
+    ]
+  },
+  "207": {
+    "difficulty": "trivial",
+    "tags": [
+      "pattern-printing"
+    ]
+  },
+  "208": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "math"
+    ]
+  },
+  "209": {
+    "difficulty": "hard",
+    "tags": [
+      "bit-manipulation",
+      "stack",
+      "parsing",
+      "matrix"
+    ]
+  },
+  "210": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "ordered-set"
+    ]
+  },
+  "211": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "simulation",
+      "parsing"
+    ]
+  },
+  "212": {
+    "difficulty": "medium",
+    "tags": [
+      "trie",
+      "tree",
+      "string"
+    ]
+  },
+  "213": {
+    "difficulty": "medium",
+    "tags": [
+      "tree",
+      "recursion"
+    ]
+  },
+  "214": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "simulation",
+      "parsing"
+    ]
+  },
+  "215": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "simulation"
+    ]
+  },
+  "216": {
+    "difficulty": "medium",
+    "tags": [
+      "array",
+      "prefix-sum"
+    ]
+  },
+  "217": {
+    "difficulty": "hard",
+    "tags": [
+      "breadth-first-search",
+      "matrix",
+      "hash-table"
+    ]
+  },
+  "218": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "breadth-first-search",
+      "simulation"
+    ]
+  },
+  "219": {
+    "difficulty": "trivial",
+    "tags": [
+      "formatting"
+    ]
+  },
+  "220": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "shortest-path",
+      "simulation"
+    ]
+  },
+  "221": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "222": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory",
+      "brute-force"
+    ]
+  },
+  "223": {
+    "difficulty": "easy",
+    "tags": [
+      "string"
+    ]
+  },
+  "224": {
+    "difficulty": "medium",
+    "tags": [
+      "bit-manipulation",
+      "base-conversion"
+    ]
+  },
+  "225": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "math",
+      "formatting"
+    ]
+  },
+  "226": {
+    "difficulty": "medium",
+    "tags": [
+      "tree",
+      "recursion"
+    ]
+  },
+  "227": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming"
+    ]
+  },
+  "228": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "sorting",
+      "binary-search"
+    ]
+  },
+  "229": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  },
+  "230": {
+    "difficulty": "medium",
+    "tags": [
+      "string",
+      "hash-table",
+      "simulation"
+    ]
+  },
+  "231": {
+    "difficulty": "trivial",
+    "tags": [
+      "formatting"
+    ]
+  },
+  "232": {
+    "difficulty": "easy",
+    "tags": [
+      "number-theory",
+      "string"
+    ]
+  },
+  "233": {
+    "difficulty": "easy",
+    "tags": [
+      "string"
+    ]
+  },
+  "234": {
+    "difficulty": "easy",
+    "tags": [
+      "string"
+    ]
+  },
+  "235": {
+    "difficulty": "medium",
+    "tags": [
+      "geometry",
+      "math",
+      "formatting"
+    ]
+  },
+  "236": {
+    "difficulty": "easy",
+    "tags": [
+      "math",
+      "formatting"
+    ]
+  },
+  "237": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "parsing"
+    ]
+  },
+  "238": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "math"
+    ]
+  },
+  "239": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "parsing",
+      "string"
+    ]
+  },
+  "240": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "string"
+    ]
+  },
+  "241": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path",
+      "sorting"
+    ]
+  },
+  "242": {
+    "difficulty": "hard",
+    "tags": [
+      "matrix",
+      "simulation"
+    ]
+  },
+  "243": {
+    "difficulty": "trivial",
+    "tags": [
+      "formatting",
+      "date-time"
+    ]
+  },
+  "244": {
+    "difficulty": "easy",
+    "tags": [
+      "sorting",
+      "math"
+    ]
+  },
+  "245": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "formatting"
+    ]
+  },
+  "246": {
+    "difficulty": "easy",
+    "tags": [
+      "string",
+      "hash-table"
+    ]
+  },
+  "247": {
+    "difficulty": "medium",
+    "tags": [
+      "matrix",
+      "hash-table"
+    ]
+  },
+  "248": {
+    "difficulty": "medium",
+    "tags": [
+      "pattern-printing",
+      "matrix"
+    ]
+  },
+  "249": {
+    "difficulty": "medium",
+    "tags": [
+      "graph",
+      "math"
+    ]
+  },
+  "250": {
+    "difficulty": "medium",
+    "tags": [
+      "sorting",
+      "simulation"
+    ]
+  },
+  "251": {
+    "difficulty": "medium",
+    "tags": [
+      "binary-search",
+      "breadth-first-search",
+      "tree"
+    ]
+  },
+  "252": {
+    "difficulty": "hard",
+    "tags": [
+      "graph",
+      "shortest-path"
+    ]
+  },
+  "253": {
+    "difficulty": "medium",
+    "tags": [
+      "dynamic-programming",
+      "number-theory"
+    ]
+  },
+  "254": {
+    "difficulty": "hard",
+    "tags": [
+      "dynamic-programming",
+      "string"
+    ]
+  }
+}

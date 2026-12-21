@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -49,7 +50,7 @@ public class LiveApiTests : IDisposable
         var token = TestContext.Current.CancellationToken;
         var competitions = await _client.Competitions.GetAllCompetitionsAsync(2, cancellationToken: token);
         Assert.NotEmpty(competitions);
-        Assert.NotEmpty(await _client.Competitions.GetCompetitionProblemsAsync(competitions[0].Id, token));
+        Assert.NotEmpty(await _client.Competitions.GetCompetitionProblemsAsync(competitions[0].Id, cancellationToken: token));
     }
 
     [Fact]
@@ -60,6 +61,23 @@ public class LiveApiTests : IDisposable
         var first = (await _client.Problems.GetAllProblemsAsync(1, cancellationToken: token))[0];
         Assert.Equal(first.Name, (await _client.Problems.GetProblemByIdAsync(first.Id, token)).Name);
         Assert.Contains(first.Name, await _client.GetProblemStatementAsync(first.Id, token));
+    }
+
+    [Fact]
+    public async Task TagsAndTheTagFilter()
+    {
+        RequireServer();
+        var token = TestContext.Current.CancellationToken;
+        var tags = await _client.Tags.GetAllTagsAsync(token);
+        Assert.NotEmpty(tags);
+        // Right after a deploy no problem may be tagged yet.
+        var used = tags.FirstOrDefault(t => t.ProblemCount > 0);
+        if (used != null)
+        {
+            var problems = await _client.Problems.GetAllProblemsAsync(tag: used.Slug, cancellationToken: token);
+            Assert.Equal(used.ProblemCount, problems.Count);
+            Assert.All(problems, p => Assert.Contains(p.Tags, t => t.Slug == used.Slug));
+        }
     }
 
     [Fact]

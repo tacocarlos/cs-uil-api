@@ -15,11 +15,11 @@ All URIs are relative to *https://api.lunaghs.dev*
 
 ## getAllProblems
 
-> List<ShortProblem> getAllProblems(limit, offset)
+> List<ShortProblem> getAllProblems(limit, offset, difficulty, tag)
 
 Returns minimal data for all problems, or up to a limit if specified
 
-Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
 
 ### Example
 
@@ -39,8 +39,10 @@ public class Example {
         ProblemApi apiInstance = new ProblemApi(defaultClient);
         Integer limit = 56; // Integer | 
         Integer offset = 56; // Integer | 
+        String difficulty = "difficulty_example"; // String | 
+        String tag = "tag_example"; // String | 
         try {
-            List<ShortProblem> result = apiInstance.getAllProblems(limit, offset);
+            List<ShortProblem> result = apiInstance.getAllProblems(limit, offset, difficulty, tag);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProblemApi#getAllProblems");
@@ -60,6 +62,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**|  | [optional] |
 | **offset** | **Integer**|  | [optional] |
+| **difficulty** | **String**|  | [optional] |
+| **tag** | **String**|  | [optional] |
 
 ### Return type
 
@@ -79,14 +83,15 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 
 ## getAllProblemsWithHttpInfo
 
-> ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(limit, offset)
+> ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(limit, offset, difficulty, tag)
 
 Returns minimal data for all problems, or up to a limit if specified
 
-Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
 
 ### Example
 
@@ -107,8 +112,10 @@ public class Example {
         ProblemApi apiInstance = new ProblemApi(defaultClient);
         Integer limit = 56; // Integer | 
         Integer offset = 56; // Integer | 
+        String difficulty = "difficulty_example"; // String | 
+        String tag = "tag_example"; // String | 
         try {
-            ApiResponse<List<ShortProblem>> response = apiInstance.getAllProblemsWithHttpInfo(limit, offset);
+            ApiResponse<List<ShortProblem>> response = apiInstance.getAllProblemsWithHttpInfo(limit, offset, difficulty, tag);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -130,6 +137,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **limit** | **Integer**|  | [optional] |
 | **offset** | **Integer**|  | [optional] |
+| **difficulty** | **String**|  | [optional] |
+| **tag** | **String**|  | [optional] |
 
 ### Return type
 
@@ -149,6 +158,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 
 
 ## getProblemById

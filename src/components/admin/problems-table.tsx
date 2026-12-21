@@ -19,6 +19,14 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { ProblemRow } from "@/types/problems";
+import type { LabelSource } from "@/lib/problem-labels";
+import {
+  DifficultyLabel,
+  difficultyRank,
+  filterByLabels,
+  TagList,
+  tagsIn,
+} from "@/components/problems/problem-labels";
 import type { VerificationStatus } from "@/server/db/schemas/core-schema";
 import type { GeneratedOutputKind } from "@/server/judge0/generate";
 import {
@@ -120,6 +128,7 @@ type SortColumn =
   | "year"
   | "status"
   | "verification"
+  | "difficulty"
   | "createdAt"
   | "updatedAt";
 
@@ -131,6 +140,7 @@ type SortDirection = "asc" | "desc";
  */
 type ProblemsTableRow = ProblemRow & {
   verificationStatus: VerificationStatus | null;
+  labelsSource: LabelSource | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -166,6 +176,8 @@ function getSortValue(
       return problem.enabled === true ? 1 : 0;
     case "verification":
       return VERIFICATION_SORT_RANK[problem.verificationStatus ?? "unverified"];
+    case "difficulty":
+      return difficultyRank(problem.difficulty);
     case "createdAt":
       return problem.createdAt?.getTime() ?? 0;
     case "updatedAt":
@@ -242,6 +254,8 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
   const [statusFilter, setStatusFilter] = useState("all");
   const [verificationFilter, setVerificationFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
+  const [difficultyFilter, setDifficultyFilter] = useState("all");
+  const [tagFilter, setTagFilter] = useState("all");
 
   // ── Sort state ─────────────────────────────────────────────────────────
   const [sortColumn, setSortColumn] = useState<SortColumn>("number");
@@ -259,6 +273,8 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
     }
     return Array.from(years).sort((a, b) => b - a);
   }, [problems]);
+
+  const availableTags = useMemo(() => tagsIn(problems), [problems]);
 
   // ── Handlers ───────────────────────────────────────────────────────────
   const handleSort = useCallback(
@@ -280,6 +296,8 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
     setStatusFilter("all");
     setVerificationFilter("all");
     setYearFilter("all");
+    setDifficultyFilter("all");
+    setTagFilter("all");
     setCurrentPage(1);
   }, []);
 
@@ -305,6 +323,16 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
 
   const handleYearFilterChange = useCallback((value: string) => {
     setYearFilter(value);
+    setCurrentPage(1);
+  }, []);
+
+  const handleDifficultyFilterChange = useCallback((value: string) => {
+    setDifficultyFilter(value);
+    setCurrentPage(1);
+  }, []);
+
+  const handleTagFilterChange = useCallback((value: string) => {
+    setTagFilter(value);
     setCurrentPage(1);
   }, []);
 
@@ -351,6 +379,8 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
       result = result.filter((p) => p.competitionYear === year);
     }
 
+    result = filterByLabels(result, difficultyFilter, tagFilter);
+
     // Sort
     result.sort((a, b) => {
       const aVal = getSortValue(a, sortColumn);
@@ -374,6 +404,8 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
     statusFilter,
     verificationFilter,
     yearFilter,
+    difficultyFilter,
+    tagFilter,
     sortColumn,
     sortDirection,
   ]);
@@ -743,6 +775,11 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
           yearFilter={yearFilter}
           onYearFilterChange={handleYearFilterChange}
           availableYears={availableYears}
+          difficultyFilter={difficultyFilter}
+          onDifficultyFilterChange={handleDifficultyFilterChange}
+          tagFilter={tagFilter}
+          onTagFilterChange={handleTagFilterChange}
+          availableTags={availableTags}
           totalCount={totalCount}
           filteredCount={filteredCount}
           onReset={handleReset}
@@ -768,6 +805,15 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
                 {/* Name */}
                 <TableHead>
                   <SortableHeader column="name" label="Name" {...sortProps} />
+                </TableHead>
+
+                {/* Difficulty */}
+                <TableHead>
+                  <SortableHeader
+                    column="difficulty"
+                    label="Difficulty"
+                    {...sortProps}
+                  />
                 </TableHead>
 
                 {/* Competition */}
@@ -824,7 +870,7 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
               {paginatedRows.length === 0 ? (
                 <TableRow className="hover:bg-transparent">
                   <TableCell
-                    colSpan={8}
+                    colSpan={9}
                     className="h-36 text-center text-sm text-muted-foreground"
                   >
                     No problems match the current filters.
@@ -849,6 +895,20 @@ export function ProblemsTable({ problems }: ProblemsTableProps) {
                       <span className="line-clamp-1 font-medium">
                         {problem.name}
                       </span>
+                      <TagList tags={problem.tags} />
+                    </TableCell>
+
+                    {/* Difficulty */}
+                    <TableCell>
+                      <DifficultyLabel difficulty={problem.difficulty} />
+                      {problem.labelsSource === "ai" && (
+                        <span
+                          className="ml-1.5 text-xs text-muted-foreground"
+                          title="Suggested by AI, not yet reviewed"
+                        >
+                          AI
+                        </span>
+                      )}
                     </TableCell>
 
                     {/* Competition */}

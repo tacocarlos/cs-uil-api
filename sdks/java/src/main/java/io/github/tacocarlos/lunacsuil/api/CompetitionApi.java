@@ -418,49 +418,57 @@ public class CompetitionApi {
 
   /**
    * Returns all problems for a given competition
-   * 
+   * Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
    * @param id  (required)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @return List&lt;Problem&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<Problem> getCompetitionProblems(@jakarta.annotation.Nonnull Integer id) throws ApiException {
-    return getCompetitionProblems(id, null);
+  public List<Problem> getCompetitionProblems(@jakarta.annotation.Nonnull Integer id, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag) throws ApiException {
+    return getCompetitionProblems(id, difficulty, tag, null);
   }
 
   /**
    * Returns all problems for a given competition
-   * 
+   * Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
    * @param id  (required)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @param headers Optional headers to include in the request
    * @return List&lt;Problem&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<Problem> getCompetitionProblems(@jakarta.annotation.Nonnull Integer id, Map<String, String> headers) throws ApiException {
-    ApiResponse<List<Problem>> localVarResponse = getCompetitionProblemsWithHttpInfo(id, headers);
+  public List<Problem> getCompetitionProblems(@jakarta.annotation.Nonnull Integer id, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
+    ApiResponse<List<Problem>> localVarResponse = getCompetitionProblemsWithHttpInfo(id, difficulty, tag, headers);
     return localVarResponse.getData();
   }
 
   /**
    * Returns all problems for a given competition
-   * 
+   * Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
    * @param id  (required)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @return ApiResponse&lt;List&lt;Problem&gt;&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(@jakarta.annotation.Nonnull Integer id) throws ApiException {
-    return getCompetitionProblemsWithHttpInfo(id, null);
+  public ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(@jakarta.annotation.Nonnull Integer id, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag) throws ApiException {
+    return getCompetitionProblemsWithHttpInfo(id, difficulty, tag, null);
   }
 
   /**
    * Returns all problems for a given competition
-   * 
+   * Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
    * @param id  (required)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;List&lt;Problem&gt;&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(@jakarta.annotation.Nonnull Integer id, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getCompetitionProblemsRequestBuilder(id, headers);
+  public ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(@jakarta.annotation.Nonnull Integer id, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getCompetitionProblemsRequestBuilder(id, difficulty, tag, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -507,7 +515,7 @@ public class CompetitionApi {
     }
   }
 
-  private HttpRequest.Builder getCompetitionProblemsRequestBuilder(@jakarta.annotation.Nonnull Integer id, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getCompetitionProblemsRequestBuilder(@jakarta.annotation.Nonnull Integer id, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'id' is set
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling getCompetitionProblems");
@@ -518,7 +526,24 @@ public class CompetitionApi {
     String localVarPath = "/api/competition/{id}/problems"
         .replace("{id}", ApiClient.urlEncode(id.toString()));
 
-    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "difficulty";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("difficulty", difficulty));
+    localVarQueryParameterBaseName = "tag";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("tag", tag));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
 
     localVarRequestBuilder.header("Accept", "application/json");
 

@@ -14,13 +14,19 @@ import {
   getProblemImages,
   setProblemImages,
 } from "@/server/problem-images";
+import {
+  getProblemTagSlugs,
+  getTagsForProblems,
+  setProblemLabels,
+} from "@/server/problem-labels";
+import type { Difficulty } from "@/lib/problem-labels";
 
 /**
  * Fetches all problems joined with their parent competition, returning a
  * flat projection suitable for the admin problems table.
  */
 export async function getProblems() {
-  return db
+  const rows = await db
     .select({
       id: problem.id,
       name: problem.name,
@@ -30,6 +36,8 @@ export async function getProblems() {
       updatedAt: problem.updatedAt,
       verificationStatus: problem.verification_status,
       verifiedAt: problem.verified_at,
+      difficulty: problem.difficulty,
+      labelsSource: problem.labels_source,
       competitionId: competition.id,
       competitionLevel: competition.level,
       competitionYear: competition.year,
@@ -37,6 +45,8 @@ export async function getProblems() {
     .from(problem)
     .innerJoin(competition, eq(problem.competition, competition.id))
     .orderBy(desc(competition.year), asc(problem.number));
+  const tags = await getTagsForProblems(rows.map((r) => r.id));
+  return rows.map((r) => ({ ...r, tags: tags.get(r.id) ?? [] }));
 }
 
 /**
@@ -91,7 +101,7 @@ export async function getProblemStats(): Promise<{
  * Intended for the public-facing problems list.
  */
 export async function getEnabledProblems() {
-  return db
+  const rows = await db
     .select({
       id: problem.id,
       name: problem.name,
@@ -99,6 +109,7 @@ export async function getEnabledProblems() {
       enabled: problem.enabled,
       createdAt: problem.createdAt,
       updatedAt: problem.updatedAt,
+      difficulty: problem.difficulty,
       competitionId: competition.id,
       competitionLevel: competition.level,
       competitionYear: competition.year,
@@ -107,6 +118,8 @@ export async function getEnabledProblems() {
     .innerJoin(competition, eq(problem.competition, competition.id))
     .where(and(eq(problem.enabled, true), eq(competition.enabled, true)))
     .orderBy(desc(competition.year), asc(problem.number));
+  const tags = await getTagsForProblems(rows.map((r) => r.id));
+  return rows.map((r) => ({ ...r, tags: tags.get(r.id) ?? [] }));
 }
 
 /**
@@ -131,6 +144,8 @@ export async function getProblemById(id: number) {
       verificationStatus: problem.verification_status,
       verificationMessage: problem.verification_message,
       verifiedAt: problem.verified_at,
+      difficulty: problem.difficulty,
+      labelsSource: problem.labels_source,
       competitionId: competition.id,
       competitionLevel: competition.level,
       competitionYear: competition.year,
@@ -144,18 +159,27 @@ export async function getProblemById(id: number) {
   const row = rows[0];
   if (!row) return null;
 
-  const [markdown, studentData, studentOutput, testData, testOutput, images] =
-    await Promise.all([
+  const [
+    markdown,
+    studentData,
+    studentOutput,
+    testData,
+    testOutput,
+    images,
+    tags,
+  ] = await Promise.all([
       fetchTextContent(row.problemTextUrl),
       fetchTextContent(row.studentDataUrl),
       fetchTextContent(row.studentOutputUrl),
       fetchTextContent(row.testDataUrl),
       fetchTextContent(row.testOutputUrl),
       getProblemImages(row.id),
+      getProblemTagSlugs(row.id),
     ]);
 
   return {
     ...row,
+    tags,
     markdown,
     studentData,
     studentOutput,
@@ -187,6 +211,11 @@ export interface UpdateProblemData {
   enabled: boolean;
   /** The problem's complete set of figures; any others are deleted */
   images: ProblemImage[];
+  /**
+   * New difficulty and tag slugs, present only when the admin changed them.
+   * Saving them marks the labels as admin-set.
+   */
+  labels?: { difficulty: Difficulty | null; tags: string[] };
 }
 
 /**
@@ -236,6 +265,9 @@ export async function updateProblem(
       })
       .where(eq(problem.id, id));
     await setProblemImages(id, data.images);
+    if (data.labels) {
+      await setProblemLabels(id, { ...data.labels, source: "admin" });
+    }
     return { success: true };
   } catch (e) {
     return {

@@ -1,12 +1,16 @@
 apis/CompetitionApi.ts
 apis/MetaApi.ts
 apis/ProblemApi.ts
+apis/TagApi.ts
 apis/index.ts
 index.ts
 models/ApiError.ts
 models/Competition.ts
+models/Difficulty.ts
 models/Problem.ts
 models/ProblemMarkdown.ts
 models/ShortProblem.ts
+models/Tag.ts
+models/TagWithCount.ts
 models/index.ts
 runtime.ts

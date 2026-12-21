@@ -145,9 +145,11 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_competition_problems**
-> List[Problem] get_competition_problems(id)
+> List[Problem] get_competition_problems(id, difficulty=difficulty, tag=tag)
 
 Returns all problems for a given competition
+
+Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.
 
 ### Example
 
@@ -170,10 +172,12 @@ with luna_cs_uil.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = luna_cs_uil.CompetitionApi(api_client)
     id = 56 # int | 
+    difficulty = 'difficulty_example' # str |  (optional)
+    tag = 'tag_example' # str |  (optional)
 
     try:
         # Returns all problems for a given competition
-        api_response = api_instance.get_competition_problems(id)
+        api_response = api_instance.get_competition_problems(id, difficulty=difficulty, tag=tag)
         print("The response of CompetitionApi->get_competition_problems:\n")
         pprint(api_response)
     except Exception as e:
@@ -188,6 +192,8 @@ with luna_cs_uil.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**|  | 
+ **difficulty** | **str**|  | [optional] 
+ **tag** | **str**|  | [optional] 
 
 ### Return type
 
@@ -207,6 +213,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Response for status 200 |  -  |
+**400** | Response for status 400 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

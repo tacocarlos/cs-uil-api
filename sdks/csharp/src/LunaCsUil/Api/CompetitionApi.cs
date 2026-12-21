@@ -68,21 +68,28 @@ namespace LunaCsUil.Api
         /// <summary>
         /// Returns all problems for a given competition
         /// </summary>
+        /// <remarks>
+        /// Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
+        /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>List&lt;Problem&gt;</returns>
-        List<Problem> GetCompetitionProblems(int id);
+        List<Problem> GetCompetitionProblems(int id, string? difficulty = default, string? tag = default);
 
         /// <summary>
         /// Returns all problems for a given competition
         /// </summary>
         /// <remarks>
-        /// 
+        /// Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>ApiResponse of List&lt;Problem&gt;</returns>
-        ApiResponse<List<Problem>> GetCompetitionProblemsWithHttpInfo(int id);
+        ApiResponse<List<Problem>> GetCompetitionProblemsWithHttpInfo(int id, string? difficulty = default, string? tag = default);
         #endregion Synchronous Operations
     }
 
@@ -144,25 +151,29 @@ namespace LunaCsUil.Api
         /// Returns all problems for a given competition
         /// </summary>
         /// <remarks>
-        /// 
+        /// Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Problem&gt;</returns>
-        System.Threading.Tasks.Task<List<Problem>> GetCompetitionProblemsAsync(int id, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<Problem>> GetCompetitionProblemsAsync(int id, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Returns all problems for a given competition
         /// </summary>
         /// <remarks>
-        /// 
+        /// Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Problem&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<Problem>>> GetCompetitionProblemsWithHttpInfoAsync(int id, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<Problem>>> GetCompetitionProblemsWithHttpInfoAsync(int id, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -609,24 +620,28 @@ namespace LunaCsUil.Api
         }
 
         /// <summary>
-        /// Returns all problems for a given competition 
+        /// Returns all problems for a given competition Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>List&lt;Problem&gt;</returns>
-        public List<Problem> GetCompetitionProblems(int id)
+        public List<Problem> GetCompetitionProblems(int id, string? difficulty = default, string? tag = default)
         {
-            LunaCsUil.Client.ApiResponse<List<Problem>> localVarResponse = GetCompetitionProblemsWithHttpInfo(id);
+            LunaCsUil.Client.ApiResponse<List<Problem>> localVarResponse = GetCompetitionProblemsWithHttpInfo(id, difficulty, tag);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Returns all problems for a given competition 
+        /// Returns all problems for a given competition Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>ApiResponse of List&lt;Problem&gt;</returns>
-        public LunaCsUil.Client.ApiResponse<List<Problem>> GetCompetitionProblemsWithHttpInfo(int id)
+        public LunaCsUil.Client.ApiResponse<List<Problem>> GetCompetitionProblemsWithHttpInfo(int id, string? difficulty = default, string? tag = default)
         {
             LunaCsUil.Client.RequestOptions localVarRequestOptions = new LunaCsUil.Client.RequestOptions();
 
@@ -645,6 +660,14 @@ namespace LunaCsUil.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("id", LunaCsUil.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (difficulty != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "difficulty", difficulty));
+            }
+            if (tag != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));
+            }
 
 
             // make the HTTP request
@@ -660,26 +683,30 @@ namespace LunaCsUil.Api
         }
 
         /// <summary>
-        /// Returns all problems for a given competition 
+        /// Returns all problems for a given competition Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;Problem&gt;</returns>
-        public async System.Threading.Tasks.Task<List<Problem>> GetCompetitionProblemsAsync(int id, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<Problem>> GetCompetitionProblemsAsync(int id, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LunaCsUil.Client.ApiResponse<List<Problem>> localVarResponse = await GetCompetitionProblemsWithHttpInfoAsync(id, cancellationToken).ConfigureAwait(false);
+            LunaCsUil.Client.ApiResponse<List<Problem>> localVarResponse = await GetCompetitionProblemsWithHttpInfoAsync(id, difficulty, tag, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Returns all problems for a given competition 
+        /// Returns all problems for a given competition Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id"></param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;Problem&gt;)</returns>
-        public async System.Threading.Tasks.Task<LunaCsUil.Client.ApiResponse<List<Problem>>> GetCompetitionProblemsWithHttpInfoAsync(int id, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LunaCsUil.Client.ApiResponse<List<Problem>>> GetCompetitionProblemsWithHttpInfoAsync(int id, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LunaCsUil.Client.RequestOptions localVarRequestOptions = new LunaCsUil.Client.RequestOptions();
@@ -700,6 +727,14 @@ namespace LunaCsUil.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("id", LunaCsUil.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (difficulty != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "difficulty", difficulty));
+            }
+            if (tag != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));
+            }
 
 
             // make the HTTP request

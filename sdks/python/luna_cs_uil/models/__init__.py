@@ -15,7 +15,10 @@
 # import models into model package
 from luna_cs_uil.models.api_error import ApiError
 from luna_cs_uil.models.competition import Competition
+from luna_cs_uil.models.difficulty import Difficulty
 from luna_cs_uil.models.problem import Problem
 from luna_cs_uil.models.problem_markdown import ProblemMarkdown
 from luna_cs_uil.models.short_problem import ShortProblem
+from luna_cs_uil.models.tag import Tag
+from luna_cs_uil.models.tag_with_count import TagWithCount
 

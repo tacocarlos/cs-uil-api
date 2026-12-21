@@ -13,6 +13,21 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime.js';
+import type { Difficulty } from './Difficulty.js';
+import {
+    DifficultyFromJSON,
+    DifficultyFromJSONTyped,
+    DifficultyToJSON,
+    DifficultyToJSONTyped,
+} from './Difficulty.js';
+import type { Tag } from './Tag.js';
+import {
+    TagFromJSON,
+    TagFromJSONTyped,
+    TagToJSON,
+    TagToJSONTyped,
+} from './Tag.js';
+
 /**
  * 
  * @export
@@ -67,7 +82,17 @@ export interface Problem {
      * 
      */
     solution: string;
+    /**
+     * 
+     */
+    difficulty?: Difficulty | null;
+    /**
+     * Topics and techniques the problem involves, alphabetically by name
+     */
+    tags: Array<Tag>;
 }
+
+
 
 /**
  * Check if a given object implements the Problem interface.
@@ -85,6 +110,7 @@ export function instanceOfProblem(value: object): value is Problem {
     if ((!('testDataUrl' in (value as Record<string, any>)) && !('test_data_url' in (value as Record<string, any>))) || ((value as Record<string, any>)['testDataUrl'] === undefined && (value as Record<string, any>)['test_data_url'] === undefined)) return false;
     if ((!('testOutputUrl' in (value as Record<string, any>)) && !('test_output_url' in (value as Record<string, any>))) || ((value as Record<string, any>)['testOutputUrl'] === undefined && (value as Record<string, any>)['test_output_url'] === undefined)) return false;
     if (!('solution' in value) || value['solution'] === undefined) return false;
+    if (!('tags' in value) || value['tags'] === undefined) return false;
     return true;
 }
 
@@ -110,6 +136,8 @@ export function ProblemFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
         'testDataUrl': json['test_data_url'],
         'testOutputUrl': json['test_output_url'],
         'solution': json['solution'],
+        'difficulty': json['difficulty'] === undefined ? undefined : json['difficulty'] === null ? null : DifficultyFromJSON(json['difficulty']),
+        'tags': ((json['tags'] as Array<any>).map(TagFromJSON)),
     };
 }
 
@@ -136,6 +164,8 @@ export function ProblemToJSONTyped(value?: Problem | null, ignoreDiscriminator: 
         'test_data_url': value['testDataUrl'],
         'test_output_url': value['testOutputUrl'],
         'solution': value['solution'],
+        'difficulty': DifficultyToJSON(value['difficulty']),
+        'tags': ((value['tags'] as Array<any>).map(TagToJSON)),
     };
 }
 

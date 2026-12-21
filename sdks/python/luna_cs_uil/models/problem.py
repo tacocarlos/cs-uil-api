@@ -21,6 +21,8 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from luna_cs_uil.models.difficulty import Difficulty
+from luna_cs_uil.models.tag import Tag
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -41,7 +43,9 @@ class Problem(BaseModel):
     test_data_url: Optional[StrictStr]
     test_output_url: Optional[StrictStr]
     solution: StrictStr
-    __properties: ClassVar[List[str]] = ["id", "competition", "createdAt", "updatedAt", "name", "number", "problem_text_url", "student_data_url", "student_output_url", "test_data_url", "test_output_url", "solution"]
+    difficulty: Optional[Difficulty] = None
+    tags: List[Tag] = Field(description="Topics and techniques the problem involves, alphabetically by name")
+    __properties: ClassVar[List[str]] = ["id", "competition", "createdAt", "updatedAt", "name", "number", "problem_text_url", "student_data_url", "student_output_url", "test_data_url", "test_output_url", "solution", "difficulty", "tags"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +86,12 @@ class Problem(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
+        _items = []
+        if self.tags:
+            for _item_tags in self.tags:
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
+            _dict['tags'] = _items
         # set to None if created_at (nullable) is None
         # and model_fields_set contains the field
         if self.created_at is None and "created_at" in self.model_fields_set:
@@ -117,6 +127,11 @@ class Problem(BaseModel):
         if self.test_output_url is None and "test_output_url" in self.model_fields_set:
             _dict['test_output_url'] = None
 
+        # set to None if difficulty (nullable) is None
+        # and model_fields_set contains the field
+        if self.difficulty is None and "difficulty" in self.model_fields_set:
+            _dict['difficulty'] = None
+
         return _dict
 
     @classmethod
@@ -140,7 +155,9 @@ class Problem(BaseModel):
             "student_output_url": obj.get("student_output_url"),
             "test_data_url": obj.get("test_data_url"),
             "test_output_url": obj.get("test_output_url"),
-            "solution": obj.get("solution")
+            "solution": obj.get("solution"),
+            "difficulty": obj.get("difficulty"),
+            "tags": [Tag.from_dict(_item) for _item in obj["tags"]] if obj.get("tags") is not None else None
         })
         return _obj
 

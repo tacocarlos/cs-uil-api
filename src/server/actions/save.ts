@@ -14,6 +14,8 @@ import {
 import { uploadTextFile } from "@/lib/upload-text";
 import type { ProblemImage } from "@/lib/problem-images";
 import { setProblemImages } from "@/server/problem-images";
+import { setProblemLabels } from "@/server/problem-labels";
+import type { Difficulty, LabelSource } from "@/lib/problem-labels";
 
 // ---------------------------------------------------------------------------
 // Shared result types
@@ -113,6 +115,14 @@ export type ProblemToSave = {
   verification_message?: string | null;
   /** Figures already uploaded during extraction or editing */
   images: ProblemImage[];
+  difficulty: Difficulty | null;
+  /** Tag slugs */
+  tags: string[];
+  /**
+   * "ai" if the labels are the classifier's suggestion as-is, "admin" if
+   * someone changed them in the editor.
+   */
+  labels_source: LabelSource;
 };
 
 // ---------------------------------------------------------------------------
@@ -185,6 +195,13 @@ export async function saveProblem(
       return { success: false, error: "Failed to create problem record." };
     }
     await setProblemImages(row.id, problem.images);
+    if (problem.difficulty !== null || problem.tags.length > 0) {
+      await setProblemLabels(row.id, {
+        difficulty: problem.difficulty,
+        tags: problem.tags,
+        source: problem.labels_source,
+      });
+    }
 
     return { success: true };
   } catch (error) {

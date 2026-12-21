@@ -1,4 +1,6 @@
-import { sqliteTable, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, primaryKey, sqliteTable, uniqueIndex } from "drizzle-orm/sqlite-core";
+
+import { DIFFICULTIES, LABEL_SOURCES } from "@/lib/problem-labels";
 
 const MAX_URL_LENGTH = 2083;
 const COMPETITION_LEVELS = [
@@ -81,7 +83,44 @@ export const problem = sqliteTable("problems", (t) => ({
   /** Human-readable report: mismatch diff, compile output, or error detail. */
   verification_message: t.text(),
   verified_at: t.integer({ mode: "timestamp_ms" }),
+  /** Trivial, easy, medium or hard; null until classified. */
+  difficulty: t.text({ enum: DIFFICULTIES }),
+  /**
+   * Who last set `difficulty` and the problem's tags: the classifier ("ai")
+   * or an admin. Bulk classification leaves "admin" labels alone.
+   * Internal/admin-only, like the verification fields.
+   */
+  labels_source: t.text({ enum: LABEL_SOURCES }),
 }));
+
+/** Topics and solution techniques problems are tagged with, e.g. "BFS". */
+export const tag = sqliteTable("tags", (t) => ({
+  id: t.integer().primaryKey().notNull(),
+  createdAt: t.integer({ mode: "timestamp_ms" }).$defaultFn(() => new Date()),
+  /** Stable identifier used in URLs and API filters, e.g. "hash-table" */
+  slug: t.text({ length: 64 }).notNull().unique(),
+  name: t.text({ length: 64 }).notNull(),
+  /** When the tag applies; guides the classifier. */
+  description: t.text().notNull().default(""),
+}));
+
+export const problemTag = sqliteTable(
+  "problem_tags",
+  (t) => ({
+    problem: t
+      .integer()
+      .references(() => problem.id, { onDelete: "cascade" })
+      .notNull(),
+    tag: t
+      .integer()
+      .references(() => tag.id, { onDelete: "cascade" })
+      .notNull(),
+  }),
+  (t) => [
+    primaryKey({ columns: [t.problem, t.tag] }),
+    index("problem_tags_tag").on(t.tag),
+  ],
+);
 
 /**
  * Figures shown in a problem's markdown.
@@ -115,6 +154,8 @@ export const table = {
   competition,
   problem,
   problemImage,
+  tag,
+  problemTag,
 } as const;
 
 export type Type = typeof table;

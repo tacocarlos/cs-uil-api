@@ -32,6 +32,12 @@ namespace LunaCsUil.Model
     [DataContract(Name = "ShortProblem")]
     public partial class ShortProblem : IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets Difficulty
+        /// </summary>
+        [DataMember(Name = "difficulty", EmitDefaultValue = true)]
+        public Difficulty? Difficulty { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ShortProblem" /> class.
         /// </summary>
@@ -44,7 +50,9 @@ namespace LunaCsUil.Model
         /// <param name="competitionId">competitionId (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="number">number (required).</param>
-        public ShortProblem(int id = default, int competitionId = default, string name = default, int number = default)
+        /// <param name="difficulty">difficulty.</param>
+        /// <param name="tags">Topics and techniques the problem involves, alphabetically by name (required).</param>
+        public ShortProblem(int id = default, int competitionId = default, string name = default, int number = default, Difficulty? difficulty = default, List<Tag> tags = default)
         {
             this.Id = id;
             this.CompetitionId = competitionId;
@@ -55,6 +63,13 @@ namespace LunaCsUil.Model
             }
             this.Name = name;
             this.Number = number;
+            // to ensure "tags" is required (not null)
+            if (tags == null)
+            {
+                throw new ArgumentNullException("tags is a required property for ShortProblem and cannot be null");
+            }
+            this.Tags = tags;
+            this.Difficulty = difficulty;
         }
 
         /// <summary>
@@ -82,6 +97,13 @@ namespace LunaCsUil.Model
         public int Number { get; set; }
 
         /// <summary>
+        /// Topics and techniques the problem involves, alphabetically by name
+        /// </summary>
+        /// <value>Topics and techniques the problem involves, alphabetically by name</value>
+        [DataMember(Name = "tags", IsRequired = true, EmitDefaultValue = true)]
+        public List<Tag> Tags { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -93,6 +115,8 @@ namespace LunaCsUil.Model
             sb.Append("  CompetitionId: ").Append(CompetitionId).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Number: ").Append(Number).Append("\n");
+            sb.Append("  Difficulty: ").Append(Difficulty).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

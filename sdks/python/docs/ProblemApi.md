@@ -10,11 +10,11 @@ Method | HTTP request | Description
 
 
 # **get_all_problems**
-> List[ShortProblem] get_all_problems(limit=limit, offset=offset)
+> List[ShortProblem] get_all_problems(limit=limit, offset=offset, difficulty=difficulty, tag=tag)
 
 Returns minimal data for all problems, or up to a limit if specified
 
-Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
 
 ### Example
 
@@ -38,10 +38,12 @@ with luna_cs_uil.ApiClient(configuration) as api_client:
     api_instance = luna_cs_uil.ProblemApi(api_client)
     limit = 56 # int |  (optional)
     offset = 56 # int |  (optional)
+    difficulty = 'difficulty_example' # str |  (optional)
+    tag = 'tag_example' # str |  (optional)
 
     try:
         # Returns minimal data for all problems, or up to a limit if specified
-        api_response = api_instance.get_all_problems(limit=limit, offset=offset)
+        api_response = api_instance.get_all_problems(limit=limit, offset=offset, difficulty=difficulty, tag=tag)
         print("The response of ProblemApi->get_all_problems:\n")
         pprint(api_response)
     except Exception as e:
@@ -57,6 +59,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **int**|  | [optional] 
  **offset** | **int**|  | [optional] 
+ **difficulty** | **str**|  | [optional] 
+ **tag** | **str**|  | [optional] 
 
 ### Return type
 
@@ -76,6 +80,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Response for status 200 |  -  |
+**400** | Response for status 400 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

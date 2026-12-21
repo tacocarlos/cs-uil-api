@@ -31,25 +31,29 @@ namespace LunaCsUil.Api
         /// Returns minimal data for all problems, or up to a limit if specified
         /// </summary>
         /// <remarks>
-        /// Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>List&lt;ShortProblem&gt;</returns>
-        List<ShortProblem> GetAllProblems(int? limit = default, int? offset = default);
+        List<ShortProblem> GetAllProblems(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default);
 
         /// <summary>
         /// Returns minimal data for all problems, or up to a limit if specified
         /// </summary>
         /// <remarks>
-        /// Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>ApiResponse of List&lt;ShortProblem&gt;</returns>
-        ApiResponse<List<ShortProblem>> GetAllProblemsWithHttpInfo(int? limit = default, int? offset = default);
+        ApiResponse<List<ShortProblem>> GetAllProblemsWithHttpInfo(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default);
         /// <summary>
         /// Get all problem data by id
         /// </summary>
@@ -105,27 +109,31 @@ namespace LunaCsUil.Api
         /// Returns minimal data for all problems, or up to a limit if specified
         /// </summary>
         /// <remarks>
-        /// Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ShortProblem&gt;</returns>
-        System.Threading.Tasks.Task<List<ShortProblem>> GetAllProblemsAsync(int? limit = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<ShortProblem>> GetAllProblemsAsync(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Returns minimal data for all problems, or up to a limit if specified
         /// </summary>
         /// <remarks>
-        /// Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </remarks>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ShortProblem&gt;)</returns>
-        System.Threading.Tasks.Task<ApiResponse<List<ShortProblem>>> GetAllProblemsWithHttpInfoAsync(int? limit = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<ShortProblem>>> GetAllProblemsWithHttpInfoAsync(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get all problem data by id
         /// </summary>
@@ -386,26 +394,30 @@ namespace LunaCsUil.Api
         }
 
         /// <summary>
-        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>List&lt;ShortProblem&gt;</returns>
-        public List<ShortProblem> GetAllProblems(int? limit = default, int? offset = default)
+        public List<ShortProblem> GetAllProblems(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default)
         {
-            LunaCsUil.Client.ApiResponse<List<ShortProblem>> localVarResponse = GetAllProblemsWithHttpInfo(limit, offset);
+            LunaCsUil.Client.ApiResponse<List<ShortProblem>> localVarResponse = GetAllProblemsWithHttpInfo(limit, offset, difficulty, tag);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <returns>ApiResponse of List&lt;ShortProblem&gt;</returns>
-        public LunaCsUil.Client.ApiResponse<List<ShortProblem>> GetAllProblemsWithHttpInfo(int? limit = default, int? offset = default)
+        public LunaCsUil.Client.ApiResponse<List<ShortProblem>> GetAllProblemsWithHttpInfo(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default)
         {
             LunaCsUil.Client.RequestOptions localVarRequestOptions = new LunaCsUil.Client.RequestOptions();
 
@@ -430,6 +442,14 @@ namespace LunaCsUil.Api
             if (offset != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (difficulty != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "difficulty", difficulty));
+            }
+            if (tag != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));
             }
 
 
@@ -446,28 +466,32 @@ namespace LunaCsUil.Api
         }
 
         /// <summary>
-        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ShortProblem&gt;</returns>
-        public async System.Threading.Tasks.Task<List<ShortProblem>> GetAllProblemsAsync(int? limit = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<ShortProblem>> GetAllProblemsAsync(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            LunaCsUil.Client.ApiResponse<List<ShortProblem>> localVarResponse = await GetAllProblemsWithHttpInfoAsync(limit, offset, cancellationToken).ConfigureAwait(false);
+            LunaCsUil.Client.ApiResponse<List<ShortProblem>> localVarResponse = await GetAllProblemsWithHttpInfoAsync(limit, offset, difficulty, tag, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        /// Returns minimal data for all problems, or up to a limit if specified Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
         /// </summary>
         /// <exception cref="LunaCsUil.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit"> (optional)</param>
         /// <param name="offset"> (optional)</param>
+        /// <param name="difficulty"> (optional)</param>
+        /// <param name="tag"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ShortProblem&gt;)</returns>
-        public async System.Threading.Tasks.Task<LunaCsUil.Client.ApiResponse<List<ShortProblem>>> GetAllProblemsWithHttpInfoAsync(int? limit = default, int? offset = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LunaCsUil.Client.ApiResponse<List<ShortProblem>>> GetAllProblemsWithHttpInfoAsync(int? limit = default, int? offset = default, string? difficulty = default, string? tag = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             LunaCsUil.Client.RequestOptions localVarRequestOptions = new LunaCsUil.Client.RequestOptions();
@@ -494,6 +518,14 @@ namespace LunaCsUil.Api
             if (offset != null)
             {
                 localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "offset", offset));
+            }
+            if (difficulty != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "difficulty", difficulty));
+            }
+            if (tag != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(LunaCsUil.Client.ClientUtils.ParameterToMultiMap("", "tag", tag));
             }
 
 

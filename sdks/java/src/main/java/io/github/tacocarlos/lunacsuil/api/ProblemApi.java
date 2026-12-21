@@ -167,53 +167,61 @@ public class ProblemApi {
 
   /**
    * Returns minimal data for all problems, or up to a limit if specified
-   * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+   * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
    * @param limit  (optional)
    * @param offset  (optional)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @return List&lt;ShortProblem&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<ShortProblem> getAllProblems(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset) throws ApiException {
-    return getAllProblems(limit, offset, null);
+  public List<ShortProblem> getAllProblems(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag) throws ApiException {
+    return getAllProblems(limit, offset, difficulty, tag, null);
   }
 
   /**
    * Returns minimal data for all problems, or up to a limit if specified
-   * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+   * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
    * @param limit  (optional)
    * @param offset  (optional)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @param headers Optional headers to include in the request
    * @return List&lt;ShortProblem&gt;
    * @throws ApiException if fails to make API call
    */
-  public List<ShortProblem> getAllProblems(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, Map<String, String> headers) throws ApiException {
-    ApiResponse<List<ShortProblem>> localVarResponse = getAllProblemsWithHttpInfo(limit, offset, headers);
+  public List<ShortProblem> getAllProblems(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
+    ApiResponse<List<ShortProblem>> localVarResponse = getAllProblemsWithHttpInfo(limit, offset, difficulty, tag, headers);
     return localVarResponse.getData();
   }
 
   /**
    * Returns minimal data for all problems, or up to a limit if specified
-   * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+   * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
    * @param limit  (optional)
    * @param offset  (optional)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @return ApiResponse&lt;List&lt;ShortProblem&gt;&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset) throws ApiException {
-    return getAllProblemsWithHttpInfo(limit, offset, null);
+  public ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag) throws ApiException {
+    return getAllProblemsWithHttpInfo(limit, offset, difficulty, tag, null);
   }
 
   /**
    * Returns minimal data for all problems, or up to a limit if specified
-   * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+   * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;; if a limit or offset are provided, then they are used.
    * @param limit  (optional)
    * @param offset  (optional)
+   * @param difficulty  (optional)
+   * @param tag  (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;List&lt;ShortProblem&gt;&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getAllProblemsRequestBuilder(limit, offset, headers);
+  public ApiResponse<List<ShortProblem>> getAllProblemsWithHttpInfo(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getAllProblemsRequestBuilder(limit, offset, difficulty, tag, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -260,7 +268,7 @@ public class ProblemApi {
     }
   }
 
-  private HttpRequest.Builder getAllProblemsRequestBuilder(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getAllProblemsRequestBuilder(@jakarta.annotation.Nullable Integer limit, @jakarta.annotation.Nullable Integer offset, @jakarta.annotation.Nullable String difficulty, @jakarta.annotation.Nullable String tag, Map<String, String> headers) throws ApiException {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -273,6 +281,10 @@ public class ProblemApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("limit", limit));
     localVarQueryParameterBaseName = "offset";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("offset", offset));
+    localVarQueryParameterBaseName = "difficulty";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("difficulty", difficulty));
+    localVarQueryParameterBaseName = "tag";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("tag", tag));
 
     if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
       StringJoiner queryJoiner = new StringJoiner("&");

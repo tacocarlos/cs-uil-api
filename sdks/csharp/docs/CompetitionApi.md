@@ -199,9 +199,11 @@ No authorization required
 
 <a id="getcompetitionproblems"></a>
 # **GetCompetitionProblems**
-> List&lt;Problem&gt; GetCompetitionProblems (int id)
+> List&lt;Problem&gt; GetCompetitionProblems (int id, string? difficulty = null, string? tag = null)
 
 Returns all problems for a given competition
+
+Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.
 
 ### Example
 ```csharp
@@ -225,11 +227,13 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new CompetitionApi(httpClient, config, httpClientHandler);
             var id = 56;  // int | 
+            var difficulty = "difficulty_example";  // string? |  (optional) 
+            var tag = "tag_example";  // string? |  (optional) 
 
             try
             {
                 // Returns all problems for a given competition
-                List<Problem> result = apiInstance.GetCompetitionProblems(id);
+                List<Problem> result = apiInstance.GetCompetitionProblems(id, difficulty, tag);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -250,7 +254,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Returns all problems for a given competition
-    ApiResponse<List<Problem>> response = apiInstance.GetCompetitionProblemsWithHttpInfo(id);
+    ApiResponse<List<Problem>> response = apiInstance.GetCompetitionProblemsWithHttpInfo(id, difficulty, tag);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -268,6 +272,8 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **id** | **int** |  |  |
+| **difficulty** | **string?** |  | [optional]  |
+| **tag** | **string?** |  | [optional]  |
 
 ### Return type
 
@@ -287,6 +293,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

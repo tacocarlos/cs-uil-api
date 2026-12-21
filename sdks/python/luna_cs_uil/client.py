@@ -3,6 +3,7 @@
 from luna_cs_uil.api.competition_api import CompetitionApi
 from luna_cs_uil.api.meta_api import MetaApi
 from luna_cs_uil.api.problem_api import ProblemApi
+from luna_cs_uil.api.tag_api import TagApi
 from luna_cs_uil.api_client import ApiClient
 from luna_cs_uil.configuration import Configuration
 from luna_cs_uil.figures import resolve_figures
@@ -26,6 +27,7 @@ class LunaCsUilClient:
         self.api_client = ApiClient(Configuration(host=base_url.rstrip("/")))
         self.problems = ProblemApi(self.api_client)
         self.competitions = CompetitionApi(self.api_client)
+        self.tags = TagApi(self.api_client)
         self.meta = MetaApi(self.api_client)
 
     def get_problem_statement(self, problem_id: int) -> str:

@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **competition_id** | **int** |  | 
 **name** | **str** |  | 
 **number** | **int** |  | 
+**difficulty** | [**Difficulty**](Difficulty.md) |  | [optional] 
+**tags** | [**List[Tag]**](Tag.md) | Topics and techniques the problem involves, alphabetically by name | 
 
 ## Example
 

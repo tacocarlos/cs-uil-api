@@ -1,11 +1,15 @@
 import { Elysia, t } from "elysia";
 import { db } from "@/server/db";
 import { problem } from "@/server/db/schemas/core-schema";
-import { eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { getProblemImageMap } from "@/server/problem-images";
 import {
   ApiModels,
+  badRequest,
   IdParam,
+  LabelFilterQuery,
+  labelFilterConditions,
+  withTags,
   notFound,
   OptionalInt,
   ProblemEnabled,
@@ -25,33 +29,34 @@ export const ProblemAPI = new Elysia({ normalize: "typebox" })
   .get(
     "/problems/",
     async ({ query }) => {
-      if (query.limit !== undefined) {
-        return await db
-          .select(shortProblemSelect())
-          .from(problem)
-          .where(ProblemEnabled())
-          .limit(query.limit)
-          .offset(query.offset ?? 0);
-      }
+      const filter = labelFilterConditions(query);
+      if ("error" in filter) return badRequest(filter.error);
 
-      return await db
+      const q = db
         .select(shortProblemSelect())
         .from(problem)
-        .where(ProblemEnabled())
+        .where(and(ProblemEnabled(), ...filter.conditions))
+        .orderBy(asc(problem.id))
         .offset(query.offset ?? 0);
+
+      return withTags(
+        query.limit !== undefined ? await q.limit(query.limit) : await q,
+      );
     },
     {
       query: t.Object({
         limit: OptionalInt(),
         offset: OptionalInt(0),
+        ...LabelFilterQuery,
       }),
-      response: t.Array(t.Ref("ShortProblem")),
+      response: { 200: t.Array(t.Ref("ShortProblem")), 400: "ApiError" },
       detail: {
         operationId: "getAllProblems",
         summary:
           "Returns minimal data for all problems, or up to a limit if specified",
         description:
-          "Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.",
+          "Returns the id, competition id, name, problem number, difficulty and tags for all problems. " +
+          "Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.",
         tags: ["problem"],
       },
     },
@@ -69,7 +74,8 @@ export const ProblemAPI = new Elysia({ normalize: "typebox" })
         return notFound(`Problem ${id} not found`);
       }
 
-      return result[0]!;
+      const [withLabels] = await withTags(result);
+      return withLabels!;
     },
     {
       params: IdParam(),

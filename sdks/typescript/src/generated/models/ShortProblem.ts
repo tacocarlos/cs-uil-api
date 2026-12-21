@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { Difficulty } from './Difficulty.js';
+import {
+    DifficultyFromJSON,
+    DifficultyFromJSONTyped,
+    DifficultyToJSON,
+    DifficultyToJSONTyped,
+} from './Difficulty.js';
+import type { Tag } from './Tag.js';
+import {
+    TagFromJSON,
+    TagFromJSONTyped,
+    TagToJSON,
+    TagToJSONTyped,
+} from './Tag.js';
+
 /**
  * 
  * @export
@@ -35,7 +50,17 @@ export interface ShortProblem {
      * 
      */
     number: number;
+    /**
+     * 
+     */
+    difficulty?: Difficulty | null;
+    /**
+     * Topics and techniques the problem involves, alphabetically by name
+     */
+    tags: Array<Tag>;
 }
+
+
 
 /**
  * Check if a given object implements the ShortProblem interface.
@@ -45,6 +70,7 @@ export function instanceOfShortProblem(value: object): value is ShortProblem {
     if ((!('competitionId' in (value as Record<string, any>)) && !('competition_id' in (value as Record<string, any>))) || ((value as Record<string, any>)['competitionId'] === undefined && (value as Record<string, any>)['competition_id'] === undefined)) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('number' in value) || value['number'] === undefined) return false;
+    if (!('tags' in value) || value['tags'] === undefined) return false;
     return true;
 }
 
@@ -62,6 +88,8 @@ export function ShortProblemFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'competitionId': json['competition_id'],
         'name': json['name'],
         'number': json['number'],
+        'difficulty': json['difficulty'] === undefined ? undefined : json['difficulty'] === null ? null : DifficultyFromJSON(json['difficulty']),
+        'tags': ((json['tags'] as Array<any>).map(TagFromJSON)),
     };
 }
 
@@ -80,6 +108,8 @@ export function ShortProblemToJSONTyped(value?: ShortProblem | null, ignoreDiscr
         'competition_id': value['competitionId'],
         'name': value['name'],
         'number': value['number'],
+        'difficulty': DifficultyToJSON(value['difficulty']),
+        'tags': ((value['tags'] as Array<any>).map(TagToJSON)),
     };
 }
 

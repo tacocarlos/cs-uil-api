@@ -43,6 +43,14 @@ export interface GetAllProblemsRequest {
      * 
      */
     offset?: number;
+    /**
+     * 
+     */
+    difficulty?: string;
+    /**
+     * 
+     */
+    tag?: string;
 }
 
 export interface GetProblemByIdRequest {
@@ -78,6 +86,14 @@ export class ProblemApi extends runtime.BaseAPI {
             queryParameters['offset'] = requestParameters['offset'];
         }
 
+        if (requestParameters['difficulty'] != null) {
+            queryParameters['difficulty'] = requestParameters['difficulty'];
+        }
+
+        if (requestParameters['tag'] != null) {
+            queryParameters['tag'] = requestParameters['tag'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
 
@@ -92,7 +108,7 @@ export class ProblemApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+     * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
      * Returns minimal data for all problems, or up to a limit if specified
      */
     async getAllProblemsRaw(requestParameters: GetAllProblemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ShortProblem>>> {
@@ -103,7 +119,7 @@ export class ProblemApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+     * Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
      * Returns minimal data for all problems, or up to a limit if specified
      */
     async getAllProblems(requestParameters: GetAllProblemsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ShortProblem>> {

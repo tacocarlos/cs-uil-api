@@ -24,8 +24,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.github.tacocarlos.lunacsuil.model.Difficulty;
+import io.github.tacocarlos.lunacsuil.model.Tag;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -45,7 +49,9 @@ import io.github.tacocarlos.lunacsuil.ApiClient;
   Problem.JSON_PROPERTY_STUDENT_OUTPUT_URL,
   Problem.JSON_PROPERTY_TEST_DATA_URL,
   Problem.JSON_PROPERTY_TEST_OUTPUT_URL,
-  Problem.JSON_PROPERTY_SOLUTION
+  Problem.JSON_PROPERTY_SOLUTION,
+  Problem.JSON_PROPERTY_DIFFICULTY,
+  Problem.JSON_PROPERTY_TAGS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Problem {
@@ -96,6 +102,14 @@ public class Problem {
   public static final String JSON_PROPERTY_SOLUTION = "solution";
   @jakarta.annotation.Nonnull
   private String solution;
+
+  public static final String JSON_PROPERTY_DIFFICULTY = "difficulty";
+  @jakarta.annotation.Nullable
+  private Difficulty difficulty;
+
+  public static final String JSON_PROPERTY_TAGS = "tags";
+  @jakarta.annotation.Nonnull
+  private List<Tag> tags = new ArrayList<>();
 
   public Problem() { 
   }
@@ -388,6 +402,62 @@ public class Problem {
   }
 
 
+  public Problem difficulty(@jakarta.annotation.Nullable Difficulty difficulty) {
+    this.difficulty = difficulty;
+    return this;
+  }
+
+  /**
+   * Get difficulty
+   * @return difficulty
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DIFFICULTY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Difficulty getDifficulty() {
+    return difficulty;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DIFFICULTY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDifficulty(@jakarta.annotation.Nullable Difficulty difficulty) {
+    this.difficulty = difficulty;
+  }
+
+
+  public Problem tags(@jakarta.annotation.Nonnull List<Tag> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public Problem addTagsItem(Tag tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Topics and techniques the problem involves, alphabetically by name
+   * @return tags
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<Tag> getTags() {
+    return tags;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTags(@jakarta.annotation.Nonnull List<Tag> tags) {
+    this.tags = tags;
+  }
+
+
   /**
    * Return true if this Problem object is equal to o.
    */
@@ -411,12 +481,14 @@ public class Problem {
         Objects.equals(this.studentOutputUrl, problem.studentOutputUrl) &&
         Objects.equals(this.testDataUrl, problem.testDataUrl) &&
         Objects.equals(this.testOutputUrl, problem.testOutputUrl) &&
-        Objects.equals(this.solution, problem.solution);
+        Objects.equals(this.solution, problem.solution) &&
+        Objects.equals(this.difficulty, problem.difficulty) &&
+        Objects.equals(this.tags, problem.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, competition, createdAt, updatedAt, name, number, problemTextUrl, studentDataUrl, studentOutputUrl, testDataUrl, testOutputUrl, solution);
+    return Objects.hash(id, competition, createdAt, updatedAt, name, number, problemTextUrl, studentDataUrl, studentOutputUrl, testDataUrl, testOutputUrl, solution, difficulty, tags);
   }
 
   @Override
@@ -435,6 +507,8 @@ public class Problem {
     sb.append("    testDataUrl: ").append(toIndentedString(testDataUrl)).append("\n");
     sb.append("    testOutputUrl: ").append(toIndentedString(testOutputUrl)).append("\n");
     sb.append("    solution: ").append(toIndentedString(solution)).append("\n");
+    sb.append("    difficulty: ").append(toIndentedString(difficulty)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -537,6 +611,21 @@ public class Problem {
     // add `solution` to the URL query string
     if (getSolution() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssolution%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSolution()))));
+    }
+
+    // add `difficulty` to the URL query string
+    if (getDifficulty() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdifficulty%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDifficulty()))));
+    }
+
+    // add `tags` to the URL query string
+    if (getTags() != null) {
+      for (int i = 0; i < getTags().size(); i++) {
+        if (getTags().get(i) != null) {
+          joiner.add(getTags().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stags%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     return joiner.toString();

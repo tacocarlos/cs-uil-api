@@ -3,6 +3,7 @@ import {
   Configuration,
   MetaApi,
   ProblemApi,
+  TagApi,
 } from "./generated/index.js";
 import { resolveFigures } from "./figures.js";
 
@@ -28,6 +29,7 @@ export interface LunaCsUilClientOptions {
 export class LunaCsUilClient {
   readonly problems: ProblemApi;
   readonly competitions: CompetitionApi;
+  readonly tags: TagApi;
   readonly meta: MetaApi;
 
   constructor(options: LunaCsUilClientOptions = {}) {
@@ -37,6 +39,7 @@ export class LunaCsUilClient {
     });
     this.problems = new ProblemApi(configuration);
     this.competitions = new CompetitionApi(configuration);
+    this.tags = new TagApi(configuration);
     this.meta = new MetaApi(configuration);
   }
 

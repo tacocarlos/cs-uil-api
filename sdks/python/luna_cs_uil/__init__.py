@@ -21,6 +21,7 @@ __all__ = [
     "CompetitionApi",
     "MetaApi",
     "ProblemApi",
+    "TagApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -32,15 +33,19 @@ __all__ = [
     "ApiException",
     "ApiError",
     "Competition",
+    "Difficulty",
     "Problem",
     "ProblemMarkdown",
     "ShortProblem",
+    "Tag",
+    "TagWithCount",
 ]
 
 # import apis into sdk package
 from luna_cs_uil.api.competition_api import CompetitionApi as CompetitionApi
 from luna_cs_uil.api.meta_api import MetaApi as MetaApi
 from luna_cs_uil.api.problem_api import ProblemApi as ProblemApi
+from luna_cs_uil.api.tag_api import TagApi as TagApi
 
 # import ApiClient
 from luna_cs_uil.api_response import ApiResponse as ApiResponse
@@ -56,9 +61,12 @@ from luna_cs_uil.exceptions import ApiException as ApiException
 # import models into sdk package
 from luna_cs_uil.models.api_error import ApiError as ApiError
 from luna_cs_uil.models.competition import Competition as Competition
+from luna_cs_uil.models.difficulty import Difficulty as Difficulty
 from luna_cs_uil.models.problem import Problem as Problem
 from luna_cs_uil.models.problem_markdown import ProblemMarkdown as ProblemMarkdown
 from luna_cs_uil.models.short_problem import ShortProblem as ShortProblem
+from luna_cs_uil.models.tag import Tag as Tag
+from luna_cs_uil.models.tag_with_count import TagWithCount as TagWithCount
 
 
 # Hand-written entry points (added by scripts/generate-sdks.ts)

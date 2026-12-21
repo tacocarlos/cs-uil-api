@@ -28,7 +28,7 @@ import {
 import { ProblemStatusBadge } from "@/components/admin/problem-status-badge";
 import { DeleteCompetitionButton } from "@/components/admin/competitions/delete-competition-button";
 import { UploadCompetitionDialog } from "@/components/admin/upload-competition-dialog";
-import { getCompetitionsWithCounts } from "@/server/actions/competitions";
+import { getCompetitionsWithCounts } from "@/server/queries/competitions";
 import type { CompetitionLevel } from "@/types/problems";
 
 export default async function CompetitionsPage() {

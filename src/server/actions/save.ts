@@ -16,6 +16,7 @@ import type { ProblemImage } from "@/lib/problem-images";
 import { setProblemImages } from "@/server/problem-images";
 import { setProblemLabels } from "@/server/problem-labels";
 import type { Difficulty, LabelSource } from "@/lib/problem-labels";
+import { requireAdmin } from "@/server/better-auth/server";
 
 // ---------------------------------------------------------------------------
 // Shared result types
@@ -44,6 +45,7 @@ export type SaveProblemResult =
 export async function createCompetition(
   form: CompetitionFormState,
 ): Promise<CreateCompetitionResult> {
+  await requireAdmin();
   // Validate year
   const year = parseInt(form.year, 10);
   if (isNaN(year) || year < 2000 || year > 2099) {
@@ -142,6 +144,7 @@ export async function saveProblem(
   problem: ProblemToSave,
 ): Promise<SaveProblemResult> {
   try {
+    await requireAdmin();
     // Upload each text field to UploadThing. Returns null for empty fields.
     // const [
     //   problemTextUrl,
@@ -230,6 +233,7 @@ export async function createBlankProblem(
   { success: true; problemId: number } | { success: false; error: string }
 > {
   try {
+    await requireAdmin();
     const [row] = await db
       .insert(problemTable)
       .values({

@@ -28,12 +28,8 @@ import {
   generateProblemOutputs,
   type GenerateOutputsPreviewResult as GenerateOutputsResult,
 } from "@/server/actions/outputs";
-import {
-  deleteProblem,
-  updateProblem,
-  type ProblemDetail,
-  type UpdateProblemData,
-} from "@/server/actions/problems";
+import { deleteProblem, updateProblem, type UpdateProblemData } from "@/server/actions/problems";
+import { type ProblemDetail } from "@/server/queries/problems";
 import { verifyProblemById } from "@/server/actions/verification";
 import type { GeneratedOutputKind } from "@/server/judge0/generate";
 import type { TextRef } from "@/lib/text-ref";

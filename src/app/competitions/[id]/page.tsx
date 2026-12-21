@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { FileText, ArrowLeft, ChevronRight } from "lucide-react";
 
-import { getCompetitionWithProblems } from "@/server/actions/competitions";
+import { getCompetitionWithProblems } from "@/server/queries/competitions";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import {
   CompetitionLevelBadge,

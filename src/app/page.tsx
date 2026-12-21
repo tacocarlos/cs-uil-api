@@ -1,6 +1,6 @@
 import { BookOpen, Moon, Trophy, CalendarDays } from "lucide-react";
 
-import { getEnabledProblems } from "@/server/actions/problems";
+import { getEnabledProblems } from "@/server/queries/problems";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import { PublicTable } from "@/components/problems/public-table";
 import { Separator } from "@/components/ui/separator";

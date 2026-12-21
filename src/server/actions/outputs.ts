@@ -18,6 +18,7 @@ import {
   resolveTextRef,
   toOutgoingTextRef,
 } from "@/lib/text-ref-server";
+import { requireAdmin } from "@/server/better-auth/server";
 
 /**
  * Generating expected output runs the reference solution and captures what it
@@ -238,6 +239,7 @@ export async function generateProblemOutputs(
   kinds?: GeneratedOutputKind[],
 ): Promise<GenerateOutputsActionResult> {
   try {
+    await requireAdmin();
     const loaded = await loadGenerationInput(problemId);
     if (!loaded) return { success: false, error: "Problem not found." };
 
@@ -259,6 +261,7 @@ export async function generateProblemOutputs(
  * Inline refs need no cleanup and are ignored.
  */
 export async function discardGeneratedOutputs(refs: TextRef[]): Promise<void> {
+  await requireAdmin();
   await discardTextRefs(refs);
 }
 
@@ -271,6 +274,7 @@ export async function applyProblemOutputs(
   outputs: { student?: TextRef; test?: TextRef },
 ): Promise<ApplyOutputsResult> {
   try {
+    await requireAdmin();
     if (outputs.student === undefined && outputs.test === undefined) {
       return { success: false, error: "No outputs selected to overwrite." };
     }
@@ -304,6 +308,7 @@ export async function previewOutputsForProblems(
   kinds: GeneratedOutputKind[] = ["test", "student"],
 ): Promise<BulkOutputsPreviewResult> {
   try {
+    await requireAdmin();
     const targets = await db
       .select({ id: problem.id, name: problem.name, number: problem.number })
       .from(problem)
@@ -406,6 +411,7 @@ export async function generateDraftOutputs(input: {
   problemNumber?: number;
 }): Promise<GenerateOutputsActionResult> {
   try {
+    await requireAdmin();
     const [studentData, testData, studentOutput, testOutput] =
       await Promise.all([
         resolveTextRef(input.studentData),

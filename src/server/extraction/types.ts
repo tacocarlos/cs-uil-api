@@ -51,6 +51,7 @@ export interface PdfProblemExtraction {
 
 import type { VerificationOutcome } from "@/server/judge0/types";
 import type { ProblemImage } from "@/lib/problem-images";
+import type { Difficulty } from "@/lib/problem-labels";
 
 /**
  * A single fully-resolved problem ready for the competition editor.
@@ -75,6 +76,10 @@ export interface ExtractedProblem {
    * `undefined` when verification was not requested for this run.
    */
   verification?: VerificationOutcome;
+  /** Suggested difficulty; null when classification was skipped or failed. */
+  difficulty: Difficulty | null;
+  /** Suggested tag slugs, most central first */
+  tags: string[];
 }
 
 export interface ExtractionResult {

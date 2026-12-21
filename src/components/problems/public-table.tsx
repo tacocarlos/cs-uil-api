@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ProblemRow } from "@/types/problems";
+import { DifficultyLabel, TagList } from "@/components/problems/problem-labels";
 import { useProblemsTable } from "@/hooks/use-problems-table";
 import { PublicToolbar } from "@/components/problems/public-toolbar";
 import { SortableHeader } from "@/components/problems/sortable-header";
@@ -59,6 +60,8 @@ export function PublicTable({ problems }: PublicTableProps) {
     searchQuery,
     levelFilter,
     yearFilter,
+    difficultyFilter,
+    tagFilter,
     sortColumn,
     sortDirection,
     currentPage,
@@ -68,9 +71,12 @@ export function PublicTable({ problems }: PublicTableProps) {
     handleSearchChange,
     handleLevelFilterChange,
     handleYearFilterChange,
+    handleDifficultyFilterChange,
+    handleTagFilterChange,
     handlePageSizeChange,
     setCurrentPage,
     availableYears,
+    availableTags,
     paginatedRows,
     totalCount,
     filteredCount,
@@ -101,6 +107,11 @@ export function PublicTable({ problems }: PublicTableProps) {
           yearFilter={yearFilter}
           onYearFilterChange={handleYearFilterChange}
           availableYears={availableYears}
+          difficultyFilter={difficultyFilter}
+          onDifficultyFilterChange={handleDifficultyFilterChange}
+          tagFilter={tagFilter}
+          onTagFilterChange={handleTagFilterChange}
+          availableTags={availableTags}
           totalCount={totalCount}
           filteredCount={filteredCount}
           onReset={handleReset}
@@ -126,6 +137,15 @@ export function PublicTable({ problems }: PublicTableProps) {
                 {/* Name */}
                 <TableHead>
                   <SortableHeader column="name" label="Name" {...sortProps} />
+                </TableHead>
+
+                {/* Difficulty */}
+                <TableHead>
+                  <SortableHeader
+                    column="difficulty"
+                    label="Difficulty"
+                    {...sortProps}
+                  />
                 </TableHead>
 
                 {/* Competition */}
@@ -155,7 +175,7 @@ export function PublicTable({ problems }: PublicTableProps) {
               {paginatedRows.length === 0 ? (
                 <TableRow className="hover:bg-transparent">
                   <TableCell
-                    colSpan={4}
+                    colSpan={5}
                     className="h-36 text-center text-sm text-muted-foreground"
                   >
                     No problems match your search.
@@ -178,6 +198,12 @@ export function PublicTable({ problems }: PublicTableProps) {
                       <span className="line-clamp-1 font-medium">
                         {problem.name}
                       </span>
+                      <TagList tags={problem.tags} />
+                    </TableCell>
+
+                    {/* Difficulty */}
+                    <TableCell>
+                      <DifficultyLabel difficulty={problem.difficulty} />
                     </TableCell>
 
                     {/* Competition */}

@@ -1,18 +1,19 @@
 "use server";
 
-import { asc, count, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import { db } from "@/server/db";
 import { competition, problem } from "@/server/db/schemas/core-schema";
 import { deleteUploadThingFiles } from "@/lib/upload-text";
 import { deleteImagesForProblems } from "@/server/problem-images";
-import { cache } from "react";
+import { requireAdmin } from "@/server/better-auth/server";
 
 /**
  * Fetches every competition row, returning all columns.
  * Suitable for populating admin dropdowns, tables, and stats.
  */
 export async function getCompetitions() {
+  await requireAdmin();
   return db.select().from(competition);
 }
 
@@ -20,45 +21,6 @@ export async function getCompetitions() {
 export type CompetitionRow = Awaited<
   ReturnType<typeof getCompetitions>
 >[number];
-
-/**
- * Fetches a single competition row by its ID.
- * Returns `null` when no matching row is found.
- */
-export async function getCompetitionById(id: number) {
-  const rows = await db
-    .select()
-    .from(competition)
-    .where(eq(competition.id, id))
-    .limit(1);
-  return rows[0] ?? null;
-}
-
-/**
- * Fetches a competition by ID together with all of its associated problems,
- * ordered by problem number ascending.
- */
-export const getCompetitionWithProblems = cache(async (id: number) => {
-  const [comp, problems] = await Promise.all([
-    getCompetitionById(id),
-    db
-      .select({
-        id: problem.id,
-        name: problem.name,
-        number: problem.number,
-        enabled: problem.enabled,
-      })
-      .from(problem)
-      .where(eq(problem.competition, id))
-      .orderBy(asc(problem.number)),
-  ]);
-  return { competition: comp, problems };
-});
-
-/** Shape returned by {@link getCompetitionWithProblems}. */
-export type CompetitionWithProblems = Awaited<
-  ReturnType<typeof getCompetitionWithProblems>
->;
 
 /** Fields accepted by {@link updateCompetition}. */
 export interface UpdateCompetitionData {
@@ -75,6 +37,7 @@ export async function updateCompetition(
   id: number,
   data: UpdateCompetitionData,
 ): Promise<{ success: true } | { success: false; error: string }> {
+  await requireAdmin();
   const validLevels = [
     "invA",
     "invB",
@@ -113,6 +76,7 @@ export async function updateProblemEnabled(
   enabled: boolean,
 ): Promise<{ success: true } | { success: false; error: string }> {
   try {
+    await requireAdmin();
     await db.update(problem).set({ enabled }).where(eq(problem.id, id));
     return { success: true };
   } catch (e) {
@@ -132,6 +96,7 @@ export async function setAllProblemsEnabled(
   enabled: boolean,
 ): Promise<{ success: true } | { success: false; error: string }> {
   try {
+    await requireAdmin();
     await db
       .update(problem)
       .set({ enabled })
@@ -156,6 +121,7 @@ export async function deleteCompetition(
   id: number,
 ): Promise<{ success: true } | { success: false; error: string }> {
   try {
+    await requireAdmin();
     // Fetch all problem URL fields before deletion so we know what to clean up.
     const problemRows = await db
       .select({
@@ -192,35 +158,3 @@ export async function deleteCompetition(
     };
   }
 }
-
-/**
- * Returns every competition row enriched with two problem-count fields.
- * Results are ordered newest-first (year DESC).
- */
-export async function getCompetitionsWithCounts() {
-  const [comps, totalCounts, enabledCounts] = await Promise.all([
-    db.select().from(competition).orderBy(asc(competition.year)),
-    db
-      .select({ competitionId: problem.competition, n: count(problem.id) })
-      .from(problem)
-      .groupBy(problem.competition),
-    db
-      .select({ competitionId: problem.competition, n: count(problem.id) })
-      .from(problem)
-      .where(eq(problem.enabled, true))
-      .groupBy(problem.competition),
-  ]);
-
-  const totalMap = new Map(totalCounts.map((r) => [r.competitionId, r.n]));
-  const enabledMap = new Map(enabledCounts.map((r) => [r.competitionId, r.n]));
-
-  return comps.map((c) => ({
-    ...c,
-    totalProblems: totalMap.get(c.id) ?? 0,
-    enabledProblems: enabledMap.get(c.id) ?? 0,
-  }));
-}
-
-export type CompetitionWithCounts = Awaited<
-  ReturnType<typeof getCompetitionsWithCounts>
->[number];

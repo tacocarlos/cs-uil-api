@@ -52,6 +52,14 @@ export interface GetCompetitionProblemsRequest {
      * 
      */
     id: number;
+    /**
+     * 
+     */
+    difficulty?: string;
+    /**
+     * 
+     */
+    tag?: string;
 }
 
 /**
@@ -162,6 +170,14 @@ export class CompetitionApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
+        if (requestParameters['difficulty'] != null) {
+            queryParameters['difficulty'] = requestParameters['difficulty'];
+        }
+
+        if (requestParameters['tag'] != null) {
+            queryParameters['tag'] = requestParameters['tag'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
 
@@ -177,6 +193,7 @@ export class CompetitionApi extends runtime.BaseAPI {
     }
 
     /**
+     * Returns the competition\'s problems in packet order. Filter by `difficulty` and `tag`.
      * Returns all problems for a given competition
      */
     async getCompetitionProblemsRaw(requestParameters: GetCompetitionProblemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<Problem>>> {
@@ -187,6 +204,7 @@ export class CompetitionApi extends runtime.BaseAPI {
     }
 
     /**
+     * Returns the competition\'s problems in packet order. Filter by `difficulty` and `tag`.
      * Returns all problems for a given competition
      */
     async getCompetitionProblems(requestParameters: GetCompetitionProblemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<Problem>> {

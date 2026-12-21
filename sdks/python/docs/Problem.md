@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **test_data_url** | **str** |  | 
 **test_output_url** | **str** |  | 
 **solution** | **str** |  | 
+**difficulty** | [**Difficulty**](Difficulty.md) |  | [optional] 
+**tags** | [**List[Tag]**](Tag.md) | Topics and techniques the problem involves, alphabetically by name | 
 
 ## Example
 

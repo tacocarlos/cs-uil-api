@@ -9,6 +9,7 @@ import { verifyAll, verifySolution } from "@/server/judge0/verify";
 import type { TextRef } from "@/lib/text-ref";
 import { resolveTextRef } from "@/lib/text-ref-server";
 import type { VerificationOutcome } from "@/server/judge0/types";
+import { requireAdmin } from "@/server/better-auth/server";
 
 // ---------------------------------------------------------------------------
 // Internal helpers
@@ -110,6 +111,7 @@ export async function verifyProblemById(
   problemId: number,
 ): Promise<VerifyProblemResult> {
   try {
+    await requireAdmin();
     const loaded = await loadVerificationInput(problemId);
     if (!loaded) return { success: false, error: "Problem not found." };
 
@@ -134,6 +136,7 @@ export async function verifyProblems(
   problemIds?: number[],
 ): Promise<BulkVerifyResult> {
   try {
+    await requireAdmin();
     const targets = await db
       .select({ id: problem.id, name: problem.name, number: problem.number })
       .from(problem)
@@ -187,6 +190,7 @@ export async function verifyCompetitionProblems(
   competitionId: number,
 ): Promise<BulkVerifyResult> {
   try {
+    await requireAdmin();
     const rows = await db
       .select({ id: problem.id })
       .from(problem)
@@ -218,6 +222,7 @@ export async function verifyDraftProblem(input: {
   problemNumber?: number;
 }): Promise<VerifyProblemResult> {
   try {
+    await requireAdmin();
     const [studentData, studentOutput, testData, testOutput] =
       await Promise.all([
         resolveTextRef(input.studentData),

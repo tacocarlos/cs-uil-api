@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.tacocarlos.lunacsuil.model.Competition;
 import io.github.tacocarlos.lunacsuil.model.ShortProblem;
+import io.github.tacocarlos.lunacsuil.model.TagWithCount;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -46,16 +47,34 @@ class LunaCsUilClientTest {
     LunaCsUilClient client = live();
     List<Competition> competitions = client.competitions().getAllCompetitions(2, null);
     assertFalse(competitions.isEmpty());
-    assertFalse(client.competitions().getCompetitionProblems(competitions.get(0).getId()).isEmpty());
+    assertFalse(client.competitions().getCompetitionProblems(competitions.get(0).getId(), null, null).isEmpty());
   }
 
   @Test
   @EnabledIfEnvironmentVariable(named = "LUNA_CS_UIL_BASE_URL", matches = ".+")
   void problemStatement() throws ApiException {
     LunaCsUilClient client = live();
-    ShortProblem first = client.problems().getAllProblems(1, null).get(0);
+    ShortProblem first = client.problems().getAllProblems(1, null, null, null).get(0);
     assertEquals(first.getName(), client.problems().getProblemById(first.getId()).getName());
     assertTrue(client.getProblemStatement(first.getId()).contains(first.getName()));
+  }
+
+  @Test
+  @EnabledIfEnvironmentVariable(named = "LUNA_CS_UIL_BASE_URL", matches = ".+")
+  void tagsAndTheTagFilter() throws ApiException {
+    LunaCsUilClient client = live();
+    List<TagWithCount> tags = client.tags().getAllTags();
+    assertFalse(tags.isEmpty());
+    // Right after a deploy no problem may be tagged yet.
+    for (TagWithCount used : tags) {
+      if (used.getProblemCount() == 0) continue;
+      List<ShortProblem> problems = client.problems().getAllProblems(null, null, null, used.getSlug());
+      assertEquals(used.getProblemCount().intValue(), problems.size());
+      for (ShortProblem p : problems) {
+        assertTrue(p.getTags().stream().anyMatch(t -> t.getSlug().equals(used.getSlug())));
+      }
+      break;
+    }
   }
 
   @Test

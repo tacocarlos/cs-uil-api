@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
-import { getProblemById } from "@/server/actions/problems";
+import { getProblemById } from "@/server/queries/problems";
 import { ProblemEditForm } from "@/components/admin/problems/problem-edit-form";
 import { ProblemStatusBadge } from "@/components/admin/problem-status-badge";
 import { Button } from "@/components/ui/button";

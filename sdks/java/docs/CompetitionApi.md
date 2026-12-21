@@ -281,9 +281,11 @@ No authorization required
 
 ## getCompetitionProblems
 
-> List<Problem> getCompetitionProblems(id)
+> List<Problem> getCompetitionProblems(id, difficulty, tag)
 
 Returns all problems for a given competition
+
+Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
 
 ### Example
 
@@ -302,8 +304,10 @@ public class Example {
 
         CompetitionApi apiInstance = new CompetitionApi(defaultClient);
         Integer id = 56; // Integer | 
+        String difficulty = "difficulty_example"; // String | 
+        String tag = "tag_example"; // String | 
         try {
-            List<Problem> result = apiInstance.getCompetitionProblems(id);
+            List<Problem> result = apiInstance.getCompetitionProblems(id, difficulty, tag);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling CompetitionApi#getCompetitionProblems");
@@ -322,6 +326,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **Integer**|  | |
+| **difficulty** | **String**|  | [optional] |
+| **tag** | **String**|  | [optional] |
 
 ### Return type
 
@@ -341,12 +347,15 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 
 ## getCompetitionProblemsWithHttpInfo
 
-> ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(id)
+> ApiResponse<List<Problem>> getCompetitionProblemsWithHttpInfo(id, difficulty, tag)
 
 Returns all problems for a given competition
+
+Returns the competition&#39;s problems in packet order. Filter by &#x60;difficulty&#x60; and &#x60;tag&#x60;.
 
 ### Example
 
@@ -366,8 +375,10 @@ public class Example {
 
         CompetitionApi apiInstance = new CompetitionApi(defaultClient);
         Integer id = 56; // Integer | 
+        String difficulty = "difficulty_example"; // String | 
+        String tag = "tag_example"; // String | 
         try {
-            ApiResponse<List<Problem>> response = apiInstance.getCompetitionProblemsWithHttpInfo(id);
+            ApiResponse<List<Problem>> response = apiInstance.getCompetitionProblemsWithHttpInfo(id, difficulty, tag);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -388,6 +399,8 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **Integer**|  | |
+| **difficulty** | **String**|  | [optional] |
+| **tag** | **String**|  | [optional] |
 
 ### Return type
 
@@ -407,4 +420,5 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 

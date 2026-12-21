@@ -32,6 +32,12 @@ namespace LunaCsUil.Model
     [DataContract(Name = "Problem")]
     public partial class Problem : IValidatableObject
     {
+
+        /// <summary>
+        /// Gets or Sets Difficulty
+        /// </summary>
+        [DataMember(Name = "difficulty", EmitDefaultValue = true)]
+        public Difficulty? Difficulty { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Problem" /> class.
         /// </summary>
@@ -52,7 +58,9 @@ namespace LunaCsUil.Model
         /// <param name="testDataUrl">testDataUrl (required).</param>
         /// <param name="testOutputUrl">testOutputUrl (required).</param>
         /// <param name="solution">solution (required).</param>
-        public Problem(int id = default, int competition = default, DateTime? createdAt = default, DateTime? updatedAt = default, string name = default, int number = default, string problemTextUrl = default, string studentDataUrl = default, string studentOutputUrl = default, string testDataUrl = default, string testOutputUrl = default, string solution = default)
+        /// <param name="difficulty">difficulty.</param>
+        /// <param name="tags">Topics and techniques the problem involves, alphabetically by name (required).</param>
+        public Problem(int id = default, int competition = default, DateTime? createdAt = default, DateTime? updatedAt = default, string name = default, int number = default, string problemTextUrl = default, string studentDataUrl = default, string studentOutputUrl = default, string testDataUrl = default, string testOutputUrl = default, string solution = default, Difficulty? difficulty = default, List<Tag> tags = default)
         {
             this.Id = id;
             this.Competition = competition;
@@ -111,6 +119,13 @@ namespace LunaCsUil.Model
                 throw new ArgumentNullException("solution is a required property for Problem and cannot be null");
             }
             this.Solution = solution;
+            // to ensure "tags" is required (not null)
+            if (tags == null)
+            {
+                throw new ArgumentNullException("tags is a required property for Problem and cannot be null");
+            }
+            this.Tags = tags;
+            this.Difficulty = difficulty;
         }
 
         /// <summary>
@@ -186,6 +201,13 @@ namespace LunaCsUil.Model
         public string Solution { get; set; }
 
         /// <summary>
+        /// Topics and techniques the problem involves, alphabetically by name
+        /// </summary>
+        /// <value>Topics and techniques the problem involves, alphabetically by name</value>
+        [DataMember(Name = "tags", IsRequired = true, EmitDefaultValue = true)]
+        public List<Tag> Tags { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -205,6 +227,8 @@ namespace LunaCsUil.Model
             sb.Append("  TestDataUrl: ").Append(TestDataUrl).Append("\n");
             sb.Append("  TestOutputUrl: ").Append(TestOutputUrl).Append("\n");
             sb.Append("  Solution: ").Append(Solution).Append("\n");
+            sb.Append("  Difficulty: ").Append(Difficulty).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

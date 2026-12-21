@@ -47,6 +47,17 @@ function normalizeSchema(node: unknown, inParameter = false): unknown {
 		out.$ref = `#/components/schemas/${out.$ref}`;
 	}
 
+	// A nullable model reference (wrapped in `allOf` below) stays out of
+	// `required`: the C# generator only makes an enum property nullable when
+	// it is optional, whatever `nullable` says, and then fails on `null`.
+	// The field is still always sent; other generators treat it the same.
+	if (isObject(out.properties) && Array.isArray(out.required)) {
+		const props = out.properties as Record<string, Schema>;
+		out.required = (out.required as string[]).filter(
+			(name) => !(props[name]?.nullable === true && Array.isArray(props[name]?.allOf)),
+		);
+	}
+
 	// TypeBox bounds every t.Integer() by ±Number.MAX_SAFE_INTEGER. Generators
 	// read those bounds as 64-bit, while unbounded integers (path parameters,
 	// ShortProblem) become 32-bit, so an id from one call wouldn't fit another.
@@ -133,6 +144,15 @@ function normalizeSchema(node: unknown, inParameter = false): unknown {
 		merged = { ...rest, anyOf: branches };
 	}
 	if (nullable) merged.nullable = true;
+
+	// A nullable model reference (`t.Union([t.Ref("Difficulty"), t.Null()])`)
+	// would be a `$ref` with `nullable` beside it, but OpenAPI 3.0 ignores a
+	// `$ref`'s siblings, so generators make the field non-nullable and fail on
+	// `null`. Wrapping the reference in `allOf` is the 3.0 way to say it.
+	if (typeof merged.$ref === "string" && Object.keys(merged).length > 1) {
+		const { $ref, ...others } = merged;
+		return { ...others, allOf: [{ $ref }] };
+	}
 	return merged;
 }
 

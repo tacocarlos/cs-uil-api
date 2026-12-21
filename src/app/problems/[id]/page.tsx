@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronRight, Trophy } from "lucide-react";
 import { and, asc, eq, gt } from "drizzle-orm";
 
-import { getProblemById } from "@/server/actions/problems";
+import { getProblemById } from "@/server/queries/problems";
 import { db } from "@/server/db";
 import { problem as problemTable } from "@/server/db/schemas/core-schema";
 import { SiteNavbar } from "@/components/site/site-navbar";

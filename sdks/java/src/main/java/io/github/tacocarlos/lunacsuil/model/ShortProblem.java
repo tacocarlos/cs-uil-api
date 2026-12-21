@@ -24,7 +24,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import io.github.tacocarlos.lunacsuil.model.Difficulty;
+import io.github.tacocarlos.lunacsuil.model.Tag;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -36,7 +40,9 @@ import io.github.tacocarlos.lunacsuil.ApiClient;
   ShortProblem.JSON_PROPERTY_ID,
   ShortProblem.JSON_PROPERTY_COMPETITION_ID,
   ShortProblem.JSON_PROPERTY_NAME,
-  ShortProblem.JSON_PROPERTY_NUMBER
+  ShortProblem.JSON_PROPERTY_NUMBER,
+  ShortProblem.JSON_PROPERTY_DIFFICULTY,
+  ShortProblem.JSON_PROPERTY_TAGS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ShortProblem {
@@ -55,6 +61,14 @@ public class ShortProblem {
   public static final String JSON_PROPERTY_NUMBER = "number";
   @jakarta.annotation.Nonnull
   private Integer number;
+
+  public static final String JSON_PROPERTY_DIFFICULTY = "difficulty";
+  @jakarta.annotation.Nullable
+  private Difficulty difficulty;
+
+  public static final String JSON_PROPERTY_TAGS = "tags";
+  @jakarta.annotation.Nonnull
+  private List<Tag> tags = new ArrayList<>();
 
   public ShortProblem() { 
   }
@@ -155,6 +169,62 @@ public class ShortProblem {
   }
 
 
+  public ShortProblem difficulty(@jakarta.annotation.Nullable Difficulty difficulty) {
+    this.difficulty = difficulty;
+    return this;
+  }
+
+  /**
+   * Get difficulty
+   * @return difficulty
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DIFFICULTY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Difficulty getDifficulty() {
+    return difficulty;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DIFFICULTY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDifficulty(@jakarta.annotation.Nullable Difficulty difficulty) {
+    this.difficulty = difficulty;
+  }
+
+
+  public ShortProblem tags(@jakarta.annotation.Nonnull List<Tag> tags) {
+    this.tags = tags;
+    return this;
+  }
+
+  public ShortProblem addTagsItem(Tag tagsItem) {
+    if (this.tags == null) {
+      this.tags = new ArrayList<>();
+    }
+    this.tags.add(tagsItem);
+    return this;
+  }
+
+  /**
+   * Topics and techniques the problem involves, alphabetically by name
+   * @return tags
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<Tag> getTags() {
+    return tags;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTags(@jakarta.annotation.Nonnull List<Tag> tags) {
+    this.tags = tags;
+  }
+
+
   /**
    * Return true if this ShortProblem object is equal to o.
    */
@@ -170,12 +240,14 @@ public class ShortProblem {
     return Objects.equals(this.id, shortProblem.id) &&
         Objects.equals(this.competitionId, shortProblem.competitionId) &&
         Objects.equals(this.name, shortProblem.name) &&
-        Objects.equals(this.number, shortProblem.number);
+        Objects.equals(this.number, shortProblem.number) &&
+        Objects.equals(this.difficulty, shortProblem.difficulty) &&
+        Objects.equals(this.tags, shortProblem.tags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, competitionId, name, number);
+    return Objects.hash(id, competitionId, name, number, difficulty, tags);
   }
 
   @Override
@@ -186,6 +258,8 @@ public class ShortProblem {
     sb.append("    competitionId: ").append(toIndentedString(competitionId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    number: ").append(toIndentedString(number)).append("\n");
+    sb.append("    difficulty: ").append(toIndentedString(difficulty)).append("\n");
+    sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -248,6 +322,21 @@ public class ShortProblem {
     // add `number` to the URL query string
     if (getNumber() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%snumber%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNumber()))));
+    }
+
+    // add `difficulty` to the URL query string
+    if (getDifficulty() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdifficulty%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDifficulty()))));
+    }
+
+    // add `tags` to the URL query string
+    if (getTags() != null) {
+      for (int i = 0; i < getTags().size(); i++) {
+        if (getTags().get(i) != null) {
+          joiner.add(getTags().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%stags%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     return joiner.toString();

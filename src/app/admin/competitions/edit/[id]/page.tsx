@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { LEVEL_LABELS } from "@/components/problems/competition-level-badge";
-import { getCompetitionWithProblems } from "@/server/actions/competitions";
+import { getCompetitionWithProblems } from "@/server/queries/competitions";
 import { CompetitionEditForm } from "@/components/admin/competitions/competition-edit-form";
 import type { CompetitionLevel } from "@/types/problems";
 

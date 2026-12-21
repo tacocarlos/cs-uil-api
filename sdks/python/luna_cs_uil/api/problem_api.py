@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictInt
+from pydantic import StrictInt, StrictStr
 from typing import List, Optional
 from luna_cs_uil.models.problem import Problem
 from luna_cs_uil.models.problem_markdown import ProblemMarkdown
@@ -44,6 +44,8 @@ class ProblemApi:
         self,
         limit: Optional[StrictInt] = None,
         offset: Optional[StrictInt] = None,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -59,12 +61,16 @@ class ProblemApi:
     ) -> List[ShortProblem]:
         """Returns minimal data for all problems, or up to a limit if specified
 
-        Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
 
         :param limit:
         :type limit: int
         :param offset:
         :type offset: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -90,6 +96,8 @@ class ProblemApi:
         _param = self._get_all_problems_serialize(
             limit=limit,
             offset=offset,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -98,6 +106,7 @@ class ProblemApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ShortProblem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -115,6 +124,8 @@ class ProblemApi:
         self,
         limit: Optional[StrictInt] = None,
         offset: Optional[StrictInt] = None,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,12 +141,16 @@ class ProblemApi:
     ) -> ApiResponse[List[ShortProblem]]:
         """Returns minimal data for all problems, or up to a limit if specified
 
-        Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
 
         :param limit:
         :type limit: int
         :param offset:
         :type offset: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -161,6 +176,8 @@ class ProblemApi:
         _param = self._get_all_problems_serialize(
             limit=limit,
             offset=offset,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -169,6 +186,7 @@ class ProblemApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ShortProblem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -186,6 +204,8 @@ class ProblemApi:
         self,
         limit: Optional[StrictInt] = None,
         offset: Optional[StrictInt] = None,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -201,12 +221,16 @@ class ProblemApi:
     ) -> RESTResponseType:
         """Returns minimal data for all problems, or up to a limit if specified
 
-        Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+        Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
 
         :param limit:
         :type limit: int
         :param offset:
         :type offset: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -232,6 +256,8 @@ class ProblemApi:
         _param = self._get_all_problems_serialize(
             limit=limit,
             offset=offset,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -240,6 +266,7 @@ class ProblemApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ShortProblem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -252,6 +279,8 @@ class ProblemApi:
         self,
         limit,
         offset,
+        difficulty,
+        tag,
         _request_auth,
         _content_type,
         _headers,
@@ -281,6 +310,14 @@ class ProblemApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if difficulty is not None:
+            
+            _query_params.append(('difficulty', difficulty))
+            
+        if tag is not None:
+            
+            _query_params.append(('tag', tag))
             
         # process the header parameters
         # process the form parameters

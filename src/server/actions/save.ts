@@ -14,6 +14,9 @@ import {
 import { uploadTextFile } from "@/lib/upload-text";
 import type { ProblemImage } from "@/lib/problem-images";
 import { setProblemImages } from "@/server/problem-images";
+import { setProblemLabels } from "@/server/problem-labels";
+import type { Difficulty, LabelSource } from "@/lib/problem-labels";
+import { requireAdmin } from "@/server/better-auth/server";
 
 // ---------------------------------------------------------------------------
 // Shared result types
@@ -42,6 +45,7 @@ export type SaveProblemResult =
 export async function createCompetition(
   form: CompetitionFormState,
 ): Promise<CreateCompetitionResult> {
+  await requireAdmin();
   // Validate year
   const year = parseInt(form.year, 10);
   if (isNaN(year) || year < 2000 || year > 2099) {
@@ -113,6 +117,14 @@ export type ProblemToSave = {
   verification_message?: string | null;
   /** Figures already uploaded during extraction or editing */
   images: ProblemImage[];
+  difficulty: Difficulty | null;
+  /** Tag slugs */
+  tags: string[];
+  /**
+   * "ai" if the labels are the classifier's suggestion as-is, "admin" if
+   * someone changed them in the editor.
+   */
+  labels_source: LabelSource;
 };
 
 // ---------------------------------------------------------------------------
@@ -132,6 +144,7 @@ export async function saveProblem(
   problem: ProblemToSave,
 ): Promise<SaveProblemResult> {
   try {
+    await requireAdmin();
     // Upload each text field to UploadThing. Returns null for empty fields.
     // const [
     //   problemTextUrl,
@@ -185,6 +198,13 @@ export async function saveProblem(
       return { success: false, error: "Failed to create problem record." };
     }
     await setProblemImages(row.id, problem.images);
+    if (problem.difficulty !== null || problem.tags.length > 0) {
+      await setProblemLabels(row.id, {
+        difficulty: problem.difficulty,
+        tags: problem.tags,
+        source: problem.labels_source,
+      });
+    }
 
     return { success: true };
   } catch (error) {
@@ -213,6 +233,7 @@ export async function createBlankProblem(
   { success: true; problemId: number } | { success: false; error: string }
 > {
   try {
+    await requireAdmin();
     const [row] = await db
       .insert(problemTable)
       .values({

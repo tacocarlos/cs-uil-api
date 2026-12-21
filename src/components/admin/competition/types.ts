@@ -10,6 +10,11 @@ export interface EditableProblem extends ExtractedProblem {
   isDirty: boolean;
   /** Whether this problem will be visible to students after saving */
   enabled: boolean;
+  /**
+   * True once an admin changes the suggested difficulty or tags; the save
+   * then records the labels as admin-set rather than the classifier's.
+   */
+  labelsEdited: boolean;
 }
 
 export interface CompetitionFormState {

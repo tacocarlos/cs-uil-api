@@ -48,6 +48,7 @@ import { ProblemsReviewList } from "./problems-review-list";
 import { draftDataRefs } from "./draft-refs";
 import { cachedUploadUrl } from "@/lib/text-ref-client";
 import type { CompetitionFormState, EditableProblem } from "./types";
+import { TRIVIAL_PROBLEM_NUMBER } from "@/lib/problem-labels";
 import type { ExtractedProblem } from "@/server/extraction/types";
 
 import { uploadFiles } from "@/app/api/uploadthing/client";
@@ -114,6 +115,7 @@ export function CompetitionEditor({
       uid: crypto.randomUUID(),
       isDirty: false,
       enabled: false,
+      labelsEdited: false,
     })),
   );
 
@@ -310,6 +312,9 @@ export function CompetitionEditor({
           verification_status: p.verification?.status,
           verification_message: p.verification?.message ?? null,
           images: p.images,
+          difficulty: p.difficulty,
+          tags: p.tags,
+          labels_source: p.labelsEdited ? "admin" : "ai",
         };
 
         const probResult = await saveProblem(competitionId, problemData);
@@ -379,8 +384,11 @@ export function CompetitionEditor({
       testOutput: "",
       solution: "",
       images: [],
+      difficulty: nextNumber === TRIVIAL_PROBLEM_NUMBER ? "trivial" : null,
+      tags: [],
       isDirty: true,
       enabled: false,
+      labelsEdited: true,
     };
 
     // problems.length is the 0-based index of the item that will be added

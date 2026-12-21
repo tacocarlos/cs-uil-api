@@ -55,6 +55,8 @@ import { FigureManager } from "@/components/admin/figure-manager";
 import { toImageMap, type ProblemImage } from "@/lib/problem-images";
 import { draftDataRefs } from "./draft-refs";
 import type { EditableProblem } from "./types";
+import { ProblemLabelsFields } from "@/components/admin/problem-labels-fields";
+import type { Difficulty } from "@/lib/problem-labels";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -69,6 +71,10 @@ interface DraftState {
   testOutput: string;
   solution: string;
   images: ProblemImage[];
+  difficulty: Difficulty | null;
+  tags: string[];
+  /** Carried onto the problem; set once the admin touches the labels. */
+  labelsEdited: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -117,6 +123,9 @@ export function ProblemEditorSheet({
     testOutput: "",
     solution: "",
     images: [],
+    difficulty: null,
+    tags: [],
+    labelsEdited: false,
   });
 
   /** Latest verification outcome shown in the Verification tab. */
@@ -144,6 +153,9 @@ export function ProblemEditorSheet({
         testOutput: problem.testOutput,
         solution: problem.solution,
         images: problem.images,
+        difficulty: problem.difficulty,
+        tags: problem.tags,
+        labelsEdited: problem.labelsEdited,
       });
       setOutcome(problem.verification ?? null);
       setGenerated(null);
@@ -448,6 +460,20 @@ export function ProblemEditorSheet({
                       value={draft.name}
                       onChange={(e) =>
                         setDraft({ ...draft, name: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="mt-4">
+                    <ProblemLabelsFields
+                      value={{ difficulty: draft.difficulty, tags: draft.tags }}
+                      onChange={(labels) =>
+                        setDraft({ ...draft, ...labels, labelsEdited: true })
+                      }
+                      hint={
+                        draft.labelsEdited
+                          ? undefined
+                          : "Suggested by AI. Change them if they don't fit."
                       }
                     />
                   </div>

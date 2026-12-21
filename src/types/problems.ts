@@ -5,6 +5,8 @@
  * modules and client components without pulling in any server-only
  * dependencies (e.g. drizzle-orm, "use server" boundary, etc.).
  */
+import type { Difficulty, ProblemTag } from "@/lib/problem-labels";
+
 export type CompetitionLevel =
   | "invA"
   | "invB"
@@ -23,4 +25,6 @@ export type ProblemRow = {
   competitionId: number;
   competitionLevel: CompetitionLevel | null;
   competitionYear: number | null;
+  difficulty: Difficulty | null;
+  tags: ProblemTag[];
 };

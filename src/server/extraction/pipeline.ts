@@ -4,6 +4,7 @@ import { captureFigures, type CapturedFigure } from "./figure-capture";
 import { uploadImages, type ImageToUpload } from "./image-uploader";
 import { verifyAll, verifySolution } from "@/server/judge0/verify";
 import { placeholdersIn } from "@/lib/problem-images";
+import { classifyAll } from "@/server/classification/classify-all";
 import type {
   ExtractedProblem,
   ExtractionEvent,
@@ -66,6 +67,11 @@ export async function runExtractionPipeline(
      * (network-bound) verification phase.
      */
     verifySolutions?: boolean;
+    /**
+     * Suggest a difficulty and tags for each problem. Defaults to `true`;
+     * disable when the labels will be set another way.
+     */
+    classifyProblems?: boolean;
   },
   emit: (event: ExtractionEvent) => void = () => {},
 ): Promise<ExtractionResult> {
@@ -278,6 +284,8 @@ export async function runExtractionPipeline(
       solution: rawProblem.solution,
       markdown,
       images: [],
+      difficulty: null,
+      tags: [],
     };
     problems.push(assembled);
     pendingImages.push({
@@ -307,6 +315,8 @@ export async function runExtractionPipeline(
         solution: "",
         markdown: pdfProblem.markdown,
         images: [],
+        difficulty: null,
+        tags: [],
       };
       problems.push(assembled);
       pendingImages.push({
@@ -362,6 +372,15 @@ export async function runExtractionPipeline(
   //    Runs with bounded concurrency and never throws: a verification outage
   //    must not lose an otherwise-successful extraction.
   // -------------------------------------------------------------------------
+  //    Classification (step 7b) runs alongside: both are network-bound and
+  //    independent, and neither may fail the extraction.
+  const classifyTask =
+    params.classifyProblems !== false && problems.length > 0
+      ? classifyAll(problems, { level: levelHint }).catch((error) => {
+          console.error("[extract] classification failed:", error);
+        })
+      : Promise.resolve();
+
   if (params.verifySolutions !== false && problems.length > 0) {
     progress("Verifying solutions against judge data…", 94);
 
@@ -384,6 +403,11 @@ export async function runExtractionPipeline(
       );
     });
   }
+
+  if (params.classifyProblems !== false && problems.length > 0) {
+    progress("Labelling difficulty and topics…", 98);
+  }
+  await classifyTask;
 
   emit({ type: "step", id: "assemble", status: "done" });
   progress("Extraction complete", 99);

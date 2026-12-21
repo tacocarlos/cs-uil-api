@@ -28,12 +28,8 @@ import {
   generateProblemOutputs,
   type GenerateOutputsPreviewResult as GenerateOutputsResult,
 } from "@/server/actions/outputs";
-import {
-  deleteProblem,
-  updateProblem,
-  type ProblemDetail,
-  type UpdateProblemData,
-} from "@/server/actions/problems";
+import { deleteProblem, updateProblem, type UpdateProblemData } from "@/server/actions/problems";
+import { type ProblemDetail } from "@/server/queries/problems";
 import { verifyProblemById } from "@/server/actions/verification";
 import type { GeneratedOutputKind } from "@/server/judge0/generate";
 import type { TextRef } from "@/lib/text-ref";
@@ -64,6 +60,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  type ProblemLabels,
+  ProblemLabelsFields,
+} from "@/components/admin/problem-labels-fields";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -172,6 +172,15 @@ export function ProblemEditForm({ problem }: ProblemEditFormProps) {
     images: problem.images,
   });
 
+  const savedLabels: ProblemLabels = {
+    difficulty: problem.difficulty,
+    tags: problem.tags,
+  };
+  const [labels, setLabels] = useState<ProblemLabels>(savedLabels);
+  const labelsChanged =
+    labels.difficulty !== savedLabels.difficulty ||
+    labels.tags.join(",") !== savedLabels.tags.join(",");
+
   function setField<K extends keyof DraftState>(key: K, value: DraftState[K]) {
     setDraft((prev) => ({ ...prev, [key]: value }));
   }
@@ -210,7 +219,11 @@ export function ProblemEditForm({ problem }: ProblemEditFormProps) {
         return;
       }
 
-      const result = await updateProblem(problem.id, { ...draft, ...fields });
+      const result = await updateProblem(problem.id, {
+        ...draft,
+        ...fields,
+        labels: labelsChanged ? labels : undefined,
+      });
       if (result.success) {
         toast.success("Problem saved successfully.");
         router.refresh();
@@ -424,6 +437,18 @@ export function ProblemEditForm({ problem }: ProblemEditFormProps) {
                 disabled={isPending}
               />
             </div>
+
+            <ProblemLabelsFields
+              layout="stacked"
+              value={labels}
+              onChange={setLabels}
+              disabled={isPending}
+              hint={
+                problem.labelsSource === "ai" && !labelsChanged
+                  ? "Suggested by AI. Saving a change marks them as reviewed."
+                  : undefined
+              }
+            />
 
             <Separator />
 

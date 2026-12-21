@@ -10,7 +10,7 @@
       "get": {
         "operationId": "getAllProblems",
         "summary": "Returns minimal data for all problems, or up to a limit if specified",
-        "description": "Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.",
+        "description": "Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.",
         "tags": [
           "problem"
         ],
@@ -30,6 +30,24 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Comma-separated difficulties; returns problems with any of them, e.g. `easy,medium`",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Comma-separated tag slugs; returns problems with all of them, e.g. `graph,breadth-first-search`",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -42,6 +60,16 @@
                   "items": {
                     "$ref": "#/components/schemas/ShortProblem"
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Response for status 400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
                 }
               }
             }
@@ -220,6 +248,7 @@
       "get": {
         "operationId": "getCompetitionProblems",
         "summary": "Returns all problems for a given competition",
+        "description": "Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.",
         "tags": [
           "competition"
         ],
@@ -230,6 +259,24 @@
             "required": true,
             "schema": {
               "type": "integer"
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Comma-separated difficulties; returns problems with any of them, e.g. `easy,medium`",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Comma-separated tag slugs; returns problems with all of them, e.g. `graph,breadth-first-search`",
+              "type": "string"
             }
           }
         ],
@@ -242,6 +289,41 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Response for status 400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tags": {
+      "get": {
+        "operationId": "getAllTags",
+        "summary": "Returns every problem tag",
+        "description": "Lists the tags problems can have, with how many published problems carry each. Use a tag's `slug` in the `tag` filter of the problem lists.",
+        "tags": [
+          "tag"
+        ],
+        "responses": {
+          "200": {
+            "description": "Response for status 200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagWithCount"
                   }
                 }
               }
@@ -274,6 +356,55 @@
   },
   "components": {
     "schemas": {
+      "Difficulty": {
+        "description": "How hard the problem is. `trivial` is reserved for each packet's warm-up problem (#1).",
+        "type": "string",
+        "enum": [
+          "trivial",
+          "easy",
+          "medium",
+          "hard"
+        ]
+      },
+      "Tag": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "properties": {
+          "slug": {
+            "description": "Stable identifier, used in the `tag` filter, e.g. \"hash-table\"",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name, e.g. \"Hash Table\"",
+            "type": "string"
+          }
+        }
+      },
+      "TagWithCount": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "problem_count"
+        ],
+        "properties": {
+          "slug": {
+            "description": "Stable identifier, used in the `tag` filter, e.g. \"hash-table\"",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name, e.g. \"Hash Table\"",
+            "type": "string"
+          },
+          "problem_count": {
+            "description": "Number of published problems with this tag",
+            "type": "integer"
+          }
+        }
+      },
       "Problem": {
         "type": "object",
         "required": [
@@ -288,7 +419,8 @@
           "student_output_url",
           "test_data_url",
           "test_output_url",
-          "solution"
+          "solution",
+          "tags"
         ],
         "properties": {
           "id": {
@@ -336,6 +468,21 @@
           },
           "solution": {
             "type": "string"
+          },
+          "difficulty": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Difficulty"
+              }
+            ]
+          },
+          "tags": {
+            "description": "Topics and techniques the problem involves, alphabetically by name",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
           }
         }
       },
@@ -345,7 +492,8 @@
           "id",
           "competition_id",
           "name",
-          "number"
+          "number",
+          "tags"
         ],
         "properties": {
           "id": {
@@ -359,6 +507,21 @@
           },
           "number": {
             "type": "integer"
+          },
+          "difficulty": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Difficulty"
+              }
+            ]
+          },
+          "tags": {
+            "description": "Topics and techniques the problem involves, alphabetically by name",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
           }
         }
       },

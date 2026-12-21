@@ -3,6 +3,7 @@ package io.github.tacocarlos.lunacsuil;
 import io.github.tacocarlos.lunacsuil.api.CompetitionApi;
 import io.github.tacocarlos.lunacsuil.api.MetaApi;
 import io.github.tacocarlos.lunacsuil.api.ProblemApi;
+import io.github.tacocarlos.lunacsuil.api.TagApi;
 import io.github.tacocarlos.lunacsuil.model.ProblemMarkdown;
 
 /**
@@ -21,6 +22,7 @@ public final class LunaCsUilClient {
   private final ApiClient apiClient;
   private final ProblemApi problems;
   private final CompetitionApi competitions;
+  private final TagApi tags;
   private final MetaApi meta;
 
   /** A client for the hosted API. */
@@ -44,6 +46,7 @@ public final class LunaCsUilClient {
     this.apiClient = apiClient;
     this.problems = new ProblemApi(apiClient);
     this.competitions = new CompetitionApi(apiClient);
+    this.tags = new TagApi(apiClient);
     this.meta = new MetaApi(apiClient);
   }
 
@@ -57,6 +60,10 @@ public final class LunaCsUilClient {
 
   public CompetitionApi competitions() {
     return competitions;
+  }
+
+  public TagApi tags() {
+    return tags;
   }
 
   public MetaApi meta() {

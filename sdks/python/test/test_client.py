@@ -48,6 +48,18 @@ def test_problem_statement(client):
 
 
 @live
+def test_tags_and_the_tag_filter(client):
+    tags = client.tags.get_all_tags()
+    assert tags
+    # Right after a deploy no problem may be tagged yet.
+    used = next((t for t in tags if t.problem_count > 0), None)
+    if used:
+        problems = client.problems.get_all_problems(tag=used.slug)
+        assert len(problems) == used.problem_count
+        assert all(used.slug in [t.slug for t in p.tags] for p in problems)
+
+
+@live
 def test_missing_problem_is_404(client):
     with pytest.raises(NotFoundException):
         client.problems.get_problem_by_id(999_999_999)

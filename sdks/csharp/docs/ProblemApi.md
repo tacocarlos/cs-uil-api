@@ -10,11 +10,11 @@ All URIs are relative to *https://api.lunaghs.dev*
 
 <a id="getallproblems"></a>
 # **GetAllProblems**
-> List&lt;ShortProblem&gt; GetAllProblems (int? limit = null, int? offset = null)
+> List&lt;ShortProblem&gt; GetAllProblems (int? limit = null, int? offset = null, string? difficulty = null, string? tag = null)
 
 Returns minimal data for all problems, or up to a limit if specified
 
-Returns the id, competition id, name, and problem number for all problems. If a limit or offset are provided, then they are used.
+Returns the id, competition id, name, problem number, difficulty and tags for all problems. Filter by `difficulty` and `tag`; if a limit or offset are provided, then they are used.
 
 ### Example
 ```csharp
@@ -39,11 +39,13 @@ namespace Example
             var apiInstance = new ProblemApi(httpClient, config, httpClientHandler);
             var limit = 56;  // int? |  (optional) 
             var offset = 56;  // int? |  (optional) 
+            var difficulty = "difficulty_example";  // string? |  (optional) 
+            var tag = "tag_example";  // string? |  (optional) 
 
             try
             {
                 // Returns minimal data for all problems, or up to a limit if specified
-                List<ShortProblem> result = apiInstance.GetAllProblems(limit, offset);
+                List<ShortProblem> result = apiInstance.GetAllProblems(limit, offset, difficulty, tag);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -64,7 +66,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Returns minimal data for all problems, or up to a limit if specified
-    ApiResponse<List<ShortProblem>> response = apiInstance.GetAllProblemsWithHttpInfo(limit, offset);
+    ApiResponse<List<ShortProblem>> response = apiInstance.GetAllProblemsWithHttpInfo(limit, offset, difficulty, tag);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -83,6 +85,8 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **limit** | **int?** |  | [optional]  |
 | **offset** | **int?** |  | [optional]  |
+| **difficulty** | **string?** |  | [optional]  |
+| **tag** | **string?** |  | [optional]  |
 
 ### Return type
 
@@ -102,6 +106,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Response for status 200 |  -  |
+| **400** | Response for status 400 |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

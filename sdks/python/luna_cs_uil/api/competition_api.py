@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictInt
+from pydantic import StrictInt, StrictStr
 from typing import List, Optional
 from luna_cs_uil.models.competition import Competition
 from luna_cs_uil.models.problem import Problem
@@ -578,6 +578,8 @@ class CompetitionApi:
     def get_competition_problems(
         self,
         id: StrictInt,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -593,9 +595,14 @@ class CompetitionApi:
     ) -> List[Problem]:
         """Returns all problems for a given competition
 
+        Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.
 
         :param id: (required)
         :type id: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -620,6 +627,8 @@ class CompetitionApi:
 
         _param = self._get_competition_problems_serialize(
             id=id,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -628,6 +637,7 @@ class CompetitionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Problem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -644,6 +654,8 @@ class CompetitionApi:
     def get_competition_problems_with_http_info(
         self,
         id: StrictInt,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -659,9 +671,14 @@ class CompetitionApi:
     ) -> ApiResponse[List[Problem]]:
         """Returns all problems for a given competition
 
+        Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.
 
         :param id: (required)
         :type id: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -686,6 +703,8 @@ class CompetitionApi:
 
         _param = self._get_competition_problems_serialize(
             id=id,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -694,6 +713,7 @@ class CompetitionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Problem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -710,6 +730,8 @@ class CompetitionApi:
     def get_competition_problems_without_preload_content(
         self,
         id: StrictInt,
+        difficulty: Optional[StrictStr] = None,
+        tag: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -725,9 +747,14 @@ class CompetitionApi:
     ) -> RESTResponseType:
         """Returns all problems for a given competition
 
+        Returns the competition's problems in packet order. Filter by `difficulty` and `tag`.
 
         :param id: (required)
         :type id: int
+        :param difficulty:
+        :type difficulty: str
+        :param tag:
+        :type tag: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -752,6 +779,8 @@ class CompetitionApi:
 
         _param = self._get_competition_problems_serialize(
             id=id,
+            difficulty=difficulty,
+            tag=tag,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -760,6 +789,7 @@ class CompetitionApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Problem]",
+            '400': "ApiError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -771,6 +801,8 @@ class CompetitionApi:
     def _get_competition_problems_serialize(
         self,
         id,
+        difficulty,
+        tag,
         _request_auth,
         _content_type,
         _headers,
@@ -795,6 +827,14 @@ class CompetitionApi:
         if id is not None:
             _path_params['id'] = id
         # process the query parameters
+        if difficulty is not None:
+            
+            _query_params.append(('difficulty', difficulty))
+            
+        if tag is not None:
+            
+            _query_params.append(('tag', tag))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

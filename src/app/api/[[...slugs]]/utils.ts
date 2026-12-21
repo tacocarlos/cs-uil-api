@@ -1,7 +1,10 @@
 import { Elysia, status, t, type TSchema } from "elysia";
 import { createSelectSchema } from "drizzle-typebox";
-import { and, eq } from "drizzle-orm";
-import { competition, problem } from "@db/schemas/core-schema";
+import { and, eq, exists, inArray, type SQL } from "drizzle-orm";
+import { competition, problem, problemTag, tag } from "@db/schemas/core-schema";
+import { db } from "@/server/db";
+import { DIFFICULTIES, type Difficulty } from "@/lib/problem-labels";
+import { getTagsForProblems } from "@/server/problem-labels";
 import type { SQLiteTableWithColumns } from "drizzle-orm/sqlite-core";
 import type { SQLWrapper, TableConfig } from "drizzle-orm";
 
@@ -23,18 +26,48 @@ const PROBLEM_PRIVATE_FIELDS = [
   "verification_status",
   "verification_message",
   "verified_at",
+  "labels_source",
 ] as const;
 
-export const TProblemSchema = t.Omit(_problemSelectSchema, [
-  ...PROBLEM_PRIVATE_FIELDS,
+export const TTagSchema = t.Object({
+  slug: t.String({ description: 'Stable identifier, used in the `tag` filter, e.g. "hash-table"' }),
+  name: t.String({ description: 'Display name, e.g. "Hash Table"' }),
+});
+export const TTagWithCountSchema = t.Composite([
+  TTagSchema,
+  t.Object({
+    problem_count: t.Integer({ description: "Number of published problems with this tag" }),
+  }),
+]);
+
+const TDifficulty = t.UnionEnum(DIFFICULTIES, {
+  description:
+    "How hard the problem is. `trivial` is reserved for each packet's warm-up problem (#1).",
+});
+// UnionEnum defaults to its first member, which generated SDKs would then
+// fill in for a missing value; a problem's difficulty has no default.
+delete (TDifficulty as { default?: unknown }).default;
+const TProblemLabels = t.Object({
+  difficulty: t.Union([t.Ref("Difficulty"), t.Null()]),
+  tags: t.Array(t.Ref("Tag"), {
+    description: "Topics and techniques the problem involves, alphabetically by name",
+  }),
+});
+
+export const TProblemSchema = t.Composite([
+  t.Omit(_problemSelectSchema, [...PROBLEM_PRIVATE_FIELDS, "difficulty"]),
+  TProblemLabels,
 ]);
 export const TCompetitionSchema = t.Omit(_competitionSelectSchema, ["enabled"]);
-export const TShortProblemSchema = t.Object({
-  id: t.Integer(),
-  competition_id: t.Integer(),
-  name: t.String(),
-  number: t.Integer(),
-});
+export const TShortProblemSchema = t.Composite([
+  t.Object({
+    id: t.Integer(),
+    competition_id: t.Integer(),
+    name: t.String(),
+    number: t.Integer(),
+  }),
+  TProblemLabels,
+]);
 export const TProblemMarkdownSchema = t.Object({
   markdown: t.String({
     description:
@@ -59,6 +92,9 @@ export const TApiErrorSchema = t.Object({
  * names become public class names in those SDKs, so avoid renaming them.
  */
 export const ApiModels = new Elysia({ name: "uil-api-models" }).model({
+  Difficulty: TDifficulty,
+  Tag: TTagSchema,
+  TagWithCount: TTagWithCountSchema,
   Problem: TProblemSchema,
   ShortProblem: TShortProblemSchema,
   Competition: TCompetitionSchema,
@@ -94,6 +130,7 @@ export function publicProblemSelect() {
     verification_status,
     verification_message,
     verified_at,
+    labels_source,
     ...allowedFields
   } = getFields(problem);
   return allowedFields;
@@ -105,6 +142,7 @@ export function getPublicProblemData(p: typeof problem.$inferSelect) {
     verification_status,
     verification_message,
     verified_at,
+    labels_source,
     ...VisibleData
   } = p;
   return VisibleData;
@@ -116,6 +154,7 @@ export function shortProblemSelect() {
     competition_id: problem.competition,
     name: problem.name,
     number: problem.number,
+    difficulty: problem.difficulty,
   };
 }
 
@@ -170,4 +209,80 @@ export function ProblemEnabled() {
 
 export function WithProblemEnabled<T extends SQLWrapper>(op: T) {
   return and(eq(problem.enabled, true), op);
+}
+
+/**
+ * Query parameters for filtering problem lists by label.
+ *
+ * Both accept comma-separated lists. `difficulty` matches any of the given
+ * levels; `tag` matches problems that have every given tag, as on LeetCode.
+ */
+export const LabelFilterQuery = {
+  difficulty: t.Optional(
+    t.String({
+      description:
+        "Comma-separated difficulties; returns problems with any of them, e.g. `easy,medium`",
+    }),
+  ),
+  tag: t.Optional(
+    t.String({
+      description:
+        "Comma-separated tag slugs; returns problems with all of them, e.g. `graph,breadth-first-search`",
+    }),
+  ),
+};
+
+function splitList(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((v) => v.trim().toLowerCase())
+    .filter((v) => v.length > 0);
+}
+
+/**
+ * SQL conditions for `LabelFilterQuery`, or an error message naming the
+ * first unknown difficulty.
+ */
+export function labelFilterConditions(query: {
+  difficulty?: string;
+  tag?: string;
+}): { conditions: SQL[] } | { error: string } {
+  const conditions: SQL[] = [];
+
+  const difficulties = splitList(query.difficulty);
+  const unknown = difficulties.find(
+    (d) => !(DIFFICULTIES as readonly string[]).includes(d),
+  );
+  if (unknown !== undefined) {
+    return {
+      error: `Unknown difficulty "${unknown}"; expected one of ${DIFFICULTIES.join(", ")}`,
+    };
+  }
+  if (difficulties.length > 0) {
+    conditions.push(inArray(problem.difficulty, difficulties as Difficulty[]));
+  }
+
+  for (const slug of new Set(splitList(query.tag))) {
+    conditions.push(
+      exists(
+        db
+          .select({ one: problemTag.problem })
+          .from(problemTag)
+          .innerJoin(tag, eq(problemTag.tag, tag.id))
+          .where(and(eq(problemTag.problem, problem.id), eq(tag.slug, slug))),
+      ),
+    );
+  }
+
+  return { conditions };
+}
+
+export function badRequest(message: string) {
+  return status(400, { message });
+}
+
+/** Adds each row's tags, in one query for the whole list. */
+export async function withTags<T extends { id: number }>(rows: T[]) {
+  const tags = await getTagsForProblems(rows.map((r) => r.id));
+  return rows.map((r) => ({ ...r, tags: tags.get(r.id) ?? [] }));
 }

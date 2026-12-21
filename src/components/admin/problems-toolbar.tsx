@@ -11,6 +11,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { LabelFilters } from "@/components/problems/problem-labels";
+import type { ProblemTag } from "@/lib/problem-labels";
 
 const COMPETITION_LEVELS = [
   "invA",
@@ -51,6 +53,11 @@ export interface ProblemsToolbarProps {
   yearFilter: string;
   onYearFilterChange: (value: string) => void;
   availableYears: number[];
+  difficultyFilter: string;
+  onDifficultyFilterChange: (v: string) => void;
+  tagFilter: string;
+  onTagFilterChange: (v: string) => void;
+  availableTags: ProblemTag[];
   totalCount: number;
   filteredCount: number;
   onReset: () => void;
@@ -68,6 +75,11 @@ export function ProblemsToolbar({
   yearFilter,
   onYearFilterChange,
   availableYears,
+  difficultyFilter,
+  onDifficultyFilterChange,
+  tagFilter,
+  onTagFilterChange,
+  availableTags,
   totalCount,
   filteredCount,
   onReset,
@@ -77,7 +89,9 @@ export function ProblemsToolbar({
     levelFilter !== "all" ||
     statusFilter !== "all" ||
     verificationFilter !== "all" ||
-    yearFilter !== "all";
+    yearFilter !== "all" ||
+    difficultyFilter !== "all" ||
+    tagFilter !== "all";
 
   const isFiltered = filteredCount !== totalCount;
 
@@ -157,6 +171,14 @@ export function ProblemsToolbar({
               ))}
             </SelectContent>
           </Select>
+
+  <LabelFilters
+            difficultyFilter={difficultyFilter}
+            onDifficultyFilterChange={onDifficultyFilterChange}
+            tagFilter={tagFilter}
+            onTagFilterChange={onTagFilterChange}
+            availableTags={availableTags}
+          />
 
           {/* Reset button — only visible when a filter is active */}
           {hasActiveFilters && (

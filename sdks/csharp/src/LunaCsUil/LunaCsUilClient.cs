@@ -30,6 +30,9 @@ namespace LunaCsUil
         /// <summary>Competition endpoints.</summary>
         public CompetitionApi Competitions { get; }
 
+        /// <summary>Problem tag endpoints.</summary>
+        public TagApi Tags { get; }
+
         /// <summary>API metadata endpoints.</summary>
         public MetaApi Meta { get; }
 
@@ -48,6 +51,7 @@ namespace LunaCsUil
             var basePath = baseUrl.TrimEnd('/');
             Problems = new ProblemApi(_httpClient, basePath);
             Competitions = new CompetitionApi(_httpClient, basePath);
+            Tags = new TagApi(_httpClient, basePath);
             Meta = new MetaApi(_httpClient, basePath);
         }
 

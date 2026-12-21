@@ -6,10 +6,7 @@ import {
   LEVEL_LABELS,
 } from "@/components/problems/competition-level-badge";
 import { SiteNavbar } from "@/components/site/site-navbar";
-import {
-  getCompetitionsWithCounts,
-  type CompetitionWithCounts,
-} from "@/server/actions/competitions";
+import { getCompetitionsWithCounts, type CompetitionWithCounts } from "@/server/queries/competitions";
 
 export default async function CompetitionsPage() {
   const all = await getCompetitionsWithCounts();

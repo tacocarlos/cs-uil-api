@@ -3,6 +3,12 @@
 import { useCallback, useMemo, useState } from "react";
 
 import type { ProblemRow } from "@/types/problems";
+import type { ProblemTag } from "@/lib/problem-labels";
+import {
+  difficultyRank,
+  filterByLabels,
+  tagsIn,
+} from "@/components/problems/problem-labels";
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -15,6 +21,7 @@ export type SortColumn =
   | "level"
   | "year"
   | "status"
+  | "difficulty"
   | "createdAt"
   | "updatedAt";
 
@@ -31,6 +38,8 @@ export interface UseProblemsTableReturn {
   levelFilter: string;
   statusFilter: string;
   yearFilter: string;
+  difficultyFilter: string;
+  tagFilter: string;
   sortColumn: SortColumn;
   sortDirection: SortDirection;
   currentPage: number;
@@ -43,11 +52,14 @@ export interface UseProblemsTableReturn {
   handleLevelFilterChange: (v: string) => void;
   handleStatusFilterChange: (v: string) => void;
   handleYearFilterChange: (v: string) => void;
+  handleDifficultyFilterChange: (v: string) => void;
+  handleTagFilterChange: (v: string) => void;
   handlePageSizeChange: (v: string) => void;
   setCurrentPage: (n: number) => void;
 
   // derived
   availableYears: number[];
+  availableTags: ProblemTag[];
   filteredAndSorted: ProblemRow[];
   paginatedRows: ProblemRow[];
   totalCount: number;
@@ -73,6 +85,8 @@ function getSortValue(p: ProblemRow, col: SortColumn): string | number {
       return p.competitionYear ?? 0;
     case "status":
       return p.enabled === true ? 1 : 0;
+    case "difficulty":
+      return difficultyRank(p.difficulty);
     case "createdAt":
       return p.createdAt?.getTime() ?? 0;
     case "updatedAt":
@@ -95,6 +109,8 @@ export function useProblemsTable(
   const [levelFilter, setLevelFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
+  const [difficultyFilter, setDifficultyFilter] = useState("all");
+  const [tagFilter, setTagFilter] = useState("all");
   const [sortColumn, setSortColumn] = useState<SortColumn>(defaultSortColumn);
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [currentPage, setCurrentPage] = useState(1);
@@ -110,6 +126,8 @@ export function useProblemsTable(
     }
     return Array.from(years).sort((a, b) => b - a);
   }, [problems]);
+
+  const availableTags = useMemo(() => tagsIn(problems), [problems]);
 
   // ---- derived: filteredAndSorted ------------------------------------------
   const filteredAndSorted = useMemo(() => {
@@ -140,6 +158,8 @@ export function useProblemsTable(
       rows = rows.filter((p) => p.competitionYear === y);
     }
 
+    rows = filterByLabels(rows, difficultyFilter, tagFilter);
+
     // sort
     rows = [...rows].sort((a, b) => {
       const aVal = getSortValue(a, sortColumn);
@@ -153,7 +173,17 @@ export function useProblemsTable(
     });
 
     return rows;
-  }, [problems, searchQuery, levelFilter, statusFilter, yearFilter, sortColumn, sortDirection]);
+  }, [
+    problems,
+    searchQuery,
+    levelFilter,
+    statusFilter,
+    yearFilter,
+    difficultyFilter,
+    tagFilter,
+    sortColumn,
+    sortDirection,
+  ]);
 
   // ---- derived: pagination -------------------------------------------------
   const totalCount = problems.length;
@@ -188,6 +218,8 @@ export function useProblemsTable(
     setLevelFilter("all");
     setStatusFilter("all");
     setYearFilter("all");
+    setDifficultyFilter("all");
+    setTagFilter("all");
     setSortColumn(defaultSortColumn);
     setSortDirection("asc");
     setCurrentPage(1);
@@ -214,6 +246,16 @@ export function useProblemsTable(
     setCurrentPage(1);
   }, []);
 
+  const handleDifficultyFilterChange = useCallback((v: string) => {
+    setDifficultyFilter(v);
+    setCurrentPage(1);
+  }, []);
+
+  const handleTagFilterChange = useCallback((v: string) => {
+    setTagFilter(v);
+    setCurrentPage(1);
+  }, []);
+
   const handlePageSizeChange = useCallback((v: string) => {
     setPageSize(Number(v));
     setCurrentPage(1);
@@ -226,6 +268,8 @@ export function useProblemsTable(
     levelFilter,
     statusFilter,
     yearFilter,
+    difficultyFilter,
+    tagFilter,
     sortColumn,
     sortDirection,
     currentPage,
@@ -238,11 +282,14 @@ export function useProblemsTable(
     handleLevelFilterChange,
     handleStatusFilterChange,
     handleYearFilterChange,
+    handleDifficultyFilterChange,
+    handleTagFilterChange,
     handlePageSizeChange,
     setCurrentPage,
 
     // derived
     availableYears,
+    availableTags,
     filteredAndSorted,
     paginatedRows,
     totalCount,

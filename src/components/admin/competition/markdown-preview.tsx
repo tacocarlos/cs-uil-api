@@ -6,6 +6,9 @@ import { ImageOff } from "lucide-react";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+// Without KaTeX's stylesheet each formula shows its MathML, TeX source and
+// HTML rendering side by side.
+import "katex/dist/katex.min.css";
 import { cn } from "@/lib/utils";
 import { PLACEHOLDER_PATTERN, type ProblemImageMap } from "@/lib/problem-images";
 
